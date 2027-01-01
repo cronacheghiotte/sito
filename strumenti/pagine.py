@@ -122,11 +122,12 @@ def scrivi(p,i):
 def cartolina(g,p):
     f=p['foto'];w=False
     if f:
-        a,b=Image.open(S+f).size;w=a/b>1.25
+        a,b=Image.open(S+f).size;w=a/b>1.4
     l=len(p['t'])
     base=f'''<meta charset=utf-8><style>@font-face{{font-family:B;src:url(file://{S}font/bodoni-moda-normal.woff2)}}@font-face{{font-family:F;src:url(file://{S}font/figtree.woff2)}}*{{box-sizing:border-box;margin:0}}body{{width:1200px;height:630px;background:#7a1231;color:#fff;font:500 26px F}}.k,.m{{color:#ffc93c}}h1,.m{{font-family:B;font-weight:400;line-height:1.08}}h1{{text-wrap:balance}}h1,.m{{font-variation-settings:"opsz" 11}}'''
     if w:h=base+f'''img{{display:block;width:1200px;height:400px;object-fit:cover;object-position:50% {38 if p['s']=='libro-ministra' else 6}%}}div{{height:230px;padding:0 48px;display:flex;flex-direction:column;justify-content:space-evenly}}h1{{font-size:{50 if l>34 else 64}px;white-space:nowrap}}p{{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #ffc93c;padding-top:14px}}.m{{font-size:42px}}</style><img src="file://{S}{f}"><div><h1>{p['t']}</h1><p><span class=m>Cronache ghiotte</span><span>www.cronacheghiotte.it</span></p></div>'''
     else:h=base+f'''body{{display:flex}}img{{width:520px;height:630px;object-fit:cover;object-position:50% 25%}}div{{flex:1;padding:56px 60px;display:flex;flex-direction:column}}.k{{font-size:28px}}h1{{font-size:{62 if f else 92}px;margin:20px 0 auto}}.m{{font-size:{50 if f else 60}px;border-top:2px solid #ffc93c;padding-top:22px;margin-bottom:8px}}</style>{f'<img src="file://{S}{f}">' if f else ''}<div><p class=k>{p['k']}</p><h1>{p['t']}</h1><p class=m>Cronache ghiotte</p><p>www.cronacheghiotte.it</p></div>'''
+    if f and 1.25<a/b<=1.4:h=h.replace('</style>','img{width:800px;object-position:50% 50%}div{padding:44px 32px}.k{font-size:24px}h1{font-size:45px}.m{font-size:40px}p{font-size:22px}p.m{font-size:38px;white-space:nowrap}</style>',1)
     tmp='/tmp/cartolina.html';open(tmp,'w').write(h);g.goto('file://'+tmp);g.evaluate('document.fonts.ready');g.wait_for_timeout(200)
     g.screenshot(path=f"{S}img/condividi/{p['s']}.jpg",type='jpeg',quality=86)
 os.makedirs(S+'notizie',exist_ok=True);os.makedirs(S+'img/condividi',exist_ok=True)

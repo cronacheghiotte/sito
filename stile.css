@@ -155,3 +155,4 @@ nav:focus{outline:0}
 .pross .rac p:last-child{margin-bottom:12px}.rac ul{list-style:disc;margin:0 0 12px;padding-left:22px}.rac ul li{display:list-item;padding:4px 0;border:0}.fatti .firma{grid-column:1/-1;margin:10px 0 0}
 .rac a{font-weight:600}
 .rac summary{display:inline-flex;align-items:center;list-style:none;background:var(--vino);color:#fff;padding:10px 22px;min-height:48px}.rac summary::-webkit-details-marker{display:none}.rac summary::after{content:"+";margin-left:14px;color:var(--giallo);font-size:22px;line-height:1}.rac[open] summary::after{content:"–"}.rac summary:hover,.rac summary:focus-visible{background:var(--ink)}
+.due .fo{margin-bottom:22px}
