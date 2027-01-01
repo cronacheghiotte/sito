@@ -45,7 +45,12 @@ for c in D.select('.cd[data-p]'):
         corpo=rel(q).decode_contents()
     elif 'pross' in art['class'] if art.get('class') else False:
         k='Prossimi eventi';firma='24 febbraio 2027, Bra e Salmour (Cuneo)' if s=='pasta-day' else art.select_one('.gg').get_text(' ')
-        q=copy.copy(c.parent);q.h3.decompose();q.select_one('.cd').decompose();corpo=rel(q).decode_contents()
+        q=copy.copy(c.parent);q.h3.decompose();q.select_one('.cd').decompose();
+        for x in q.select('summary'):x.decompose()
+        for x in q.select('details'):
+            x.div.unwrap();x.unwrap()
+        for x in q.select('h4'):x.name='h2'
+        corpo=rel(q).decode_contents()
     else:
         q=copy.copy(art);f=q.select_one('.firma');kk=q.select_one('.k')
         k=kk.get_text() if kk else 'De.Co.';firma=f.get_text() if f else 'Di Tiziana Martino'
