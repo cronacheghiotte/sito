@@ -1,10 +1,10 @@
 """Articolo del weekend, da condividere sui social: python3 strumenti/weekend.py "2 e 3 gennaio" img/foto.webp "Descrizione della foto" 2027-01-01
-Legge gli eventi (E) e i cinque scelti (T) da index.html. Crea notizie/weekend-….html e la sua immagine; il vecchio indirizzo weekend-….html porta lì.
+Legge gli eventi (E) e i cinque scelti (T) da index.html. Crea notizie/cosa-fare-weekend-….html e la sua immagine; gli indirizzi corti portano lì.
 Poi: aggiungere la riga in N (index.html) e lanciare strumenti/pagine.py."""
 import sys,os,re,json,html
 from PIL import Image
 from playwright.sync_api import sync_playwright
-S=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';g0,foto,alt,data=sys.argv[1:5];n='weekend-'+g0.replace(' ','-');U='https://www.cronacheghiotte.it/'
+S=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';g0,foto,alt,data=sys.argv[1:5];n='cosa-fare-weekend-'+g0.replace(' ','-');U='https://www.cronacheghiotte.it/'
 src=open(S+'index.html').read();e=lambda s:html.escape(s,quote=True)
 E=json.loads(re.search(r'^const E=(\[.*?\]\]);',src,re.M|re.S)[1]);T=json.loads(re.search(r'^const T=(\[.*?\])',src,re.M)[1])
 t=f'Cosa fare nel weekend, {g0}';d='I miei cinque da non perdere, e poi presepi, feste e musei nel Cuneese, in Piemonte e in Italia.'
@@ -55,6 +55,8 @@ open(f'{S}notizie/{n}.html','w').write(testa+f'''<script type="application/ld+js
 </body>
 </html>
 ''')
-open(f'{S}{n}.html','w').write(testa+f'''<meta name="robots" content="noindex"><script>location.replace("/notizie/{n}.html")</script></head>
+v='weekend-'+g0.replace(' ','-')
+for q in (f'{S}{v}.html',f'{S}notizie/{v}.html'):
+    open(q,'w').write(testa+f'''<meta name="robots" content="noindex"><script>location.replace("/notizie/{n}.html")</script></head>
 <body><p><a href="/notizie/{n}.html">{t}</a></p></body></html>
 ''');print(n)
