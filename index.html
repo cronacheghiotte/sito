@@ -62,6 +62,7 @@ nav a:hover{color:var(--vino);box-shadow:inset 0 -3px var(--giallo)}
 /* presentazione */
 .pres .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:end}
 .pres p:last-child{margin:0}.pres a{font-weight:600;overflow-wrap:anywhere}
+.com{background:var(--vino);color:#fff}.com h2{color:#fff;max-width:18ch}.com .ap0{max-width:56ch;margin:22px 0 0;font-size:20px}.com ul{list-style:none;margin:44px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:30px 44px}.com li{border-top:2px solid var(--giallo);padding-top:16px}.com h3{color:var(--giallo);margin:0 0 8px}.com li p,.com>.in>p{margin-bottom:0}.com .ct{font-size:clamp(21px,2.6vw,28px);margin-bottom:12px;overflow-wrap:anywhere}.com a{color:var(--giallo)}
 /* weekend */
 #weekend{background:var(--giallo)}
 .wt{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:end;margin-bottom:34px}
@@ -143,7 +144,7 @@ h3{font-weight:500}
 <div class="sotto"><span>Il giornale dei nostri paesi</span><span>Aggiornato il 1° gennaio 2027</span></div>
 <a class="testata" href="#inizio">Cronache ghiotte</a>
 <p class="autrice">a cura di Tiziana Martino</p>
-<nav aria-label="Sezioni"><a href="#notizie">Notizie</a><a href="#deco">De.Co.</a><a href="#weekend">Weekend</a><a href="#eventi">I miei eventi</a><a href="#granda">Video</a><a href="#archivio">Già pubblicato</a><a href="#chi">Chi sono</a></nav>
+<nav aria-label="Sezioni"><a href="#notizie">Notizie</a><a href="#deco">De.Co.</a><a href="#weekend">Weekend</a><a href="#comuni">Per i Comuni</a><a href="#eventi">In giro per paesi</a><a href="#granda">Video</a><a href="#archivio">Da rileggere</a><a href="#chi">Chi sono</a></nav>
 </div></header>
 
 <main id="inizio">
@@ -159,7 +160,7 @@ h3{font-weight:500}
 <section class="sez" id="notizie"><div class="in">
 <h2>Ultime notizie</h2>
 <ul id="news"></ul>
-<a class="tutte" href="#archivio">Tutto quello che è già uscito</a>
+<a class="tutte" href="#archivio">Ti sei perso qualcosa? Le altre storie</a>
 </div></section>
 
 <section class="sez pres" id="giornale"><div class="in">
@@ -225,8 +226,20 @@ h3{font-weight:500}
 </article>
 </div></section>
 
+<section class="sez com" id="comuni"><div class="in">
+<h2>Il tuo Comune ha un prodotto da De.Co.?</h2>
+<p class="ap0">Sono esperta di De.Co. e affianco i Comuni dall’inizio alla delibera. Spesso si parte da una ricetta che in paese conoscono tutti e che nessuno ha mai scritto.</p>
+<ul>
+<li><h3>Il censimento</h3><p>Cerchiamo insieme i prodotti, le ricette e le tradizioni del paese, parlando con chi li fa ancora.</p></li>
+<li><h3>La ricerca storica</h3><p>Documenti, ricordi e testimonianze, per raccontare da dove viene un prodotto.</p></li>
+<li><h3>Gli atti</h3><p>I documenti amministrativi che servono al Comune per arrivare alla delibera.</p></li>
+</ul>
+<p class="ct">Scrivimi a <a href="mailto:t.martino@andeco.it">t.martino@andeco.it</a></p>
+<p>Sono socia fondatrice dell’Associazione Nazionale Denominazioni Comunali: <a href="https://www.andeco.it/" target="_blank" rel="noopener">visita il sito dell’associazione</a>.</p>
+</div></section>
+
 <section class="sez ev" id="eventi"><div class="in">
-<h2>I miei eventi</h2>
+<h2>In giro per paesi</h2>
 <article class="pross"><p class="gg">24<span>febbraio 2027</span></p><div><h3>Pasta Day</h3><p>Al mattino, dalle 10.30 alle 13.30, il convegno al Centro Arpino di Bra con l’Istituto Alberghiero Velso Mucci: io parlo di De.Co. e piccoli Comuni. Alle 19.30, a Salmour, la premiazione degli studenti e i loro piatti con il Grano Rosso.</p></div></article>
 <ul class="fatti">
 <li><b>21 novembre 2026</b><h3>Fiera Napoleonica<small>Narzole, 215ª edizione</small></h3><p>Mi hanno invitata il sindaco Livio Taricco, il vicesindaco Flavio Curti e l’amministrazione comunale, e c’ero per l’Associazione Nazionale Denominazioni Comunali. In teatro la conferenza dell’ammiraglio Luca Meineri, poi la consegna del Napoleone d’oro ad Alberto Cirio, presidente della Regione Piemonte. Con la Società Filarmonica Narzolese e il Gruppo Storico del Terzo Stato.</p><div class="ft"><img src="img/narzole-selfie.jpg" width="850" height="786" loading="lazy" alt="Tiziana Martino scatta un selfie con Alberto Cirio, presidente della Regione Piemonte, davanti alla banda" style="flex:1.081 1 0"><img src="img/narzole-premio.jpg" width="850" height="786" loading="lazy" alt="Alberto Cirio mostra una moneta accanto a un uomo con la fascia tricolore" style="flex:1.081 1 0"></div><div class="ft"><img src="img/narzole-sala.jpg" width="850" height="398" loading="lazy" alt="Foto di gruppo in sala con i sindaci in fascia tricolore, la banda e i figuranti in divisa storica" style="flex:2.136 1 0"></div></li>
@@ -279,7 +292,7 @@ h3{font-weight:500}
 </div></section>
 
 <section class="sez" id="archivio"><div class="in">
-<h2>Già pubblicato</h2>
+<h2>Da rileggere</h2>
 <div id="arch"></div>
 </div></section>
 
@@ -289,7 +302,7 @@ h3{font-weight:500}
 <ul><li><b>Chi produce</b>Allevatori, panettieri, casari, contadini</li><li><b>Chi cucina</b>Cuoche delle Pro Loco e ristoranti di paese</li><li><b>Chi decide</b>I sindaci che scelgono la De.Co.</li></ul></div>
 <div id="chi"><h2>Chi sono</h2>
 <img src="img/tiziana-libro.jpg" width="897" height="1338" loading="lazy" alt="Tiziana Martino con il suo libro De.Co.: il racconto di un territorio">
-<p>Sono <b>Tiziana Martino</b>, scrittrice, e racconto le Denominazioni Comunali. Sono socia fondatrice dell’<a href="https://www.andeco.it/" target="_blank" rel="noopener">Associazione Nazionale Denominazioni Comunali</a> e autrice di “De.Co.: il racconto di un territorio”, 143 prodotti di 43 Comuni della provincia di Cuneo.</p>
+<p>Sono <b>Tiziana Martino</b>, scrittrice ed esperta di De.Co. Racconto le Denominazioni Comunali e <a href="#comuni">aiuto i Comuni a riconoscerle</a>. Sono socia fondatrice dell’<a href="https://www.andeco.it/" target="_blank" rel="noopener">Associazione Nazionale Denominazioni Comunali</a> e autrice di “De.Co.: il racconto di un territorio”, 143 prodotti di 43 Comuni della provincia di Cuneo.</p>
 <p>Il tuo paese ha una storia da raccontare? Scrivimi a <a href="mailto:cronacheghiotte@gmail.com" style="overflow-wrap:anywhere">cronacheghiotte@gmail.com</a> o sulla pagina Facebook Cronache ghiotte.</p></div>
 </div></section>
 </main>
@@ -369,7 +382,7 @@ const N=[
 ["2026-12-31","Pro Loco","Quarantotto calderoni, e nessuno paga","A Castiglione d’Asti la Fagiolata di San Defendente apre l’anno sabato 2 gennaio.","#proloco",""],
 ["2026-12-31","Tradizioni","Anche un suono può essere De.Co.","Vottignasco ha riconosciuto i suoi zampognari. Domenica 3 gennaio suonano a Pianvignale.","#tradizioni",""],
 ["2026-12-31","De.Co.","Il fagiolo che andava per mare","Il Pòis di Crava finiva nelle provviste delle navi. Lo hanno salvato gli orti di casa.","#pois","img/pois-crava.jpg"],
-["2026-12-31","I miei eventi","Pasta Day, il 24 febbraio tra Bra e Salmour","Al mattino il convegno al Centro Arpino, la sera i piatti degli studenti con il Grano Rosso.","#eventi",""],
+["2026-12-31","In giro per paesi","Pasta Day, il 24 febbraio tra Bra e Salmour","Al mattino il convegno al Centro Arpino, la sera i piatti degli studenti con il Grano Rosso.","#eventi",""],
 ["2026-12-31","De.Co.","Le fözze di Ormea, pane quotidiano di montagna","Farina, latte e una piastra rovente: il pane dei giorni senza forno.","#deco","img/fozze.jpg"]];
 const dt=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString("it-IT",o),lun={day:"numeric",month:"long",year:"numeric"};
 document.getElementById("news").innerHTML=N.slice(0,4).map(n=>`<li><div class="q"><b>${n[1]}</b>${dt(n[0],lun)}</div><div><h3><a href="${n[4]}">${n[2]}</a></h3><p>${n[3]}</p></div>${n[5]?`<img src="${n[5]}" alt="" loading="lazy">`:""}</li>`).join("");
