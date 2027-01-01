@@ -153,3 +153,4 @@ nav:focus{outline:0}
 #scelti ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px 40px}#scelti li{border-top:1px solid #ffffff55;padding-top:16px}#scelti strong,#scelti b,#scelti span{display:block}#scelti strong{font:400 25px/1.2 "Bodoni Moda",Georgia,serif;margin-bottom:6px}#scelti b{color:var(--giallo);font-weight:600}
 .su{border:2px solid var(--giallo)}
 .pross .rac p:last-child{margin-bottom:12px}.rac ul{list-style:disc;margin:0 0 12px;padding-left:22px}.rac ul li{display:list-item;padding:4px 0;border:0}.fatti .firma{grid-column:1/-1;margin:10px 0 0}
+.rac a{font-weight:600}
