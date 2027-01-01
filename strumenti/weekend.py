@@ -1,6 +1,6 @@
 """Articolo del weekend, da condividere sui social: python3 strumenti/weekend.py "2 e 3 gennaio" img/foto.webp "Descrizione della foto" 2027-01-01
 Legge gli eventi (E) e i cinque scelti (T) da index.html. Crea notizie/cosa-fare-weekend-….html e la sua immagine; gli indirizzi corti portano lì.
-Senza og:url e canonical apposta: se Facebook ricorda una vecchia anteprima basta aggiungere ?f=4 al link.
+Senza og:url e canonical apposta: se Facebook ricorda una vecchia anteprima basta aggiungere ?f=5 al link.
 Poi: aggiungere la riga in N (index.html) e lanciare strumenti/pagine.py."""
 import sys,os,re,json,html
 from PIL import Image
@@ -9,11 +9,11 @@ S=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';g0,foto,alt,da
 src=open(S+'index.html').read();e=lambda s:html.escape(s,quote=True)
 E=json.loads(re.search(r'^const E=(\[.*?\]\]);',src,re.M|re.S)[1]);T=json.loads(re.search(r'^const T=(\[.*?\])',src,re.M)[1])
 t=f'Cosa fare nel weekend, {g0}';d='I miei cinque da non perdere, e poi presepi, feste e musei nel Cuneese, in Piemonte e in Italia.'
-a,b=Image.open(S+foto).size;u=f'{U}notizie/{n}.html';im=f'{U}img/condividi/{n}-foto4.jpg';w=800 if a/b>1.25 else 560
-# Anteprima: foto a tutto campo, scritta piccola in basso, senza fascia rossa
-open('/tmp/w.html','w').write(f'''<meta charset=utf-8><style>@font-face{{font-family:B;src:url(file://{S}font/bodoni-moda-normal.woff2)}}@font-face{{font-family:F;src:url(file://{S}font/figtree.woff2)}}*{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;position:relative;color:#fff;font:500 30px/1.2 F}}img{{display:block;width:1200px;height:630px;object-fit:cover;object-position:50% 60%}}div{{position:absolute;inset:330px 0 0;padding:0 50px 40px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent,#1a0d12d9)}}h1{{font:400 66px/1.05 B;font-variation-settings:"opsz" 11}}p{{color:#ffc93c;margin-top:10px}}</style><img src="file://{S}{foto}"><div><h1>Cosa fare nel weekend</h1><p>{g0}</p></div>''')
+a,b=Image.open(S+foto).size;u=f'{U}notizie/{n}.html';im=f'{U}img/condividi/{n}-foto5.jpg';w=800 if a/b>1.25 else 560
+# Anteprima: foto a tutto campo, scritta piccola al centro: Facebook può tagliare i lati, quindi tutto sta nei 480 px centrali
+open('/tmp/w.html','w').write(f'''<meta charset=utf-8><style>@font-face{{font-family:B;src:url(file://{S}font/bodoni-moda-normal.woff2)}}@font-face{{font-family:F;src:url(file://{S}font/figtree.woff2)}}*{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;position:relative;color:#fff;font:500 30px/1.2 F}}img{{display:block;width:1200px;height:630px;object-fit:cover;object-position:50% 60%}}div{{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#1a0d1266}}h1{{font:400 56px/1.08 B;font-variation-settings:"opsz" 11;width:400px}}p{{color:#ffc93c;margin-top:14px;font-size:28px}}</style><img src="file://{S}{foto}"><div><h1>Cosa fare nel weekend</h1><p>{g0}</p></div>''')
 with sync_playwright() as p:
-    k=p.chromium.launch(**({'executable_path':'/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {}));g=k.new_page(viewport={'width':1200,'height':630});g.goto('file:///tmp/w.html');g.evaluate('document.fonts.ready');g.wait_for_timeout(300);g.screenshot(path=f'{S}img/condividi/{n}-foto4.jpg',type='jpeg',quality=90)
+    k=p.chromium.launch(**({'executable_path':'/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {}));g=k.new_page(viewport={'width':1200,'height':630});g.goto('file:///tmp/w.html');g.evaluate('document.fonts.ready');g.wait_for_timeout(300);g.screenshot(path=f'{S}img/condividi/{n}-foto5.jpg',type='jpeg',quality=90)
 def riga(x):
     q=x[1]+(', '+('ore ' if x[2][0].isdigit() else '')+x[2] if x[2] else '')
     return f'<li><strong>{x[4]}</strong><br>{x[3]}. {q}. {x[5]}</li>\n'
