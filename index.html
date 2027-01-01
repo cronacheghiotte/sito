@@ -63,6 +63,7 @@ nav a:hover{color:var(--vino);box-shadow:inset 0 -3px var(--giallo)}
 .pres .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:end}
 .pres p:last-child{margin:0}.pres a{font-weight:600;overflow-wrap:anywhere}
 .com{background:var(--vino);color:#fff}.com h2{color:#fff;max-width:18ch}.com .ap0{max-width:56ch;margin:22px 0 0;font-size:20px}.com ul{list-style:none;margin:44px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:30px 36px}.com li{border-top:2px solid var(--giallo);padding-top:16px}.com h3{color:var(--giallo);margin:0 0 8px}.com li p,.com>.in>p{margin-bottom:0}.com .ct{font-size:clamp(21px,2.6vw,28px);margin-bottom:12px;overflow-wrap:anywhere}.com a{color:var(--giallo)}
+#granda h2{margin-bottom:18px}
 /* weekend */
 #weekend{background:var(--giallo)}
 .wt{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:end;margin-bottom:34px}
@@ -144,7 +145,7 @@ h3{font-weight:500}
 <div class="sotto"><span>Il giornale dei nostri paesi</span><span>Aggiornato il 1° gennaio 2027</span></div>
 <a class="testata" href="#inizio">Cronache ghiotte</a>
 <p class="autrice">a cura di Tiziana Martino</p>
-<nav aria-label="Sezioni"><a href="#notizie">Notizie</a><a href="#deco">De.Co.</a><a href="#weekend">Weekend</a><a href="#comuni">Per i Comuni</a><a href="#eventi">In giro per paesi</a><a href="#granda">Video</a><a href="#archivio">Da rileggere</a><a href="#chi">Chi sono</a></nav>
+<nav aria-label="Sezioni"><a href="#notizie">Notizie</a><a href="#deco">De.Co.</a><a href="#weekend">Weekend</a><a href="#comuni">Per i Comuni</a><a href="#eventi">In giro per paesi</a><a href="#granda">I video</a><a href="#chi">Chi sono</a></nav>
 </div></header>
 
 <main id="inizio">
@@ -160,7 +161,7 @@ h3{font-weight:500}
 <section class="sez" id="notizie"><div class="in">
 <h2>Ultime notizie</h2>
 <ul id="news"></ul>
-<a class="tutte" href="#archivio">Ti sei perso qualcosa? Le altre storie</a>
+<a class="tutte" href="#granda">Guarda i video di Cronache ghiotte</a>
 </div></section>
 
 <section class="sez pres" id="giornale"><div class="in">
@@ -283,18 +284,13 @@ h3{font-weight:500}
 </div></section>
 
 <section class="sez" id="granda"><div class="in">
-<h2>Ti racconto la Granda con…</h2>
-<p>I miei video nei paesi della provincia di Cuneo, con le voci di chi ci vive.</p>
+<h2>I video di Cronache ghiotte</h2>
+<p><b>Ti racconto la Granda con…</b> Vado nei paesi della provincia di Cuneo ad ascoltare le voci di chi ci vive.</p>
 <ul class="puntate">
 <li><a class="cop" href="https://www.facebook.com/reel/1774211920397671" target="_blank" rel="noopener" aria-label="Guarda il video: Le De.Co. di Briga Alta"><img src="img/granda-briga-alta.jpg" width="425" height="580" loading="lazy" alt="Copertina del video: Tiziana Martino racconta le De.Co. di Briga Alta"></a><h3>Le De.Co. di Briga Alta</h3><p>A Upega, nelle Terre Brigasche, dove il cibo racconta la montagna e le parole raccontano la storia.</p><p><a href="https://www.facebook.com/reel/1774211920397671" target="_blank" rel="noopener">Guarda su Facebook</a> (8 minuti)</p></li>
 <li><a class="cop" href="https://www.facebook.com/reel/1919873425409023" target="_blank" rel="noopener" aria-label="Guarda il video: Flavio Vasserot, il pane"><img src="img/granda-savigliano.jpg" width="437" height="596" loading="lazy" alt="Copertina del video: Tiziana Martino in piazza a Savigliano"></a><h3>Flavio Vasserot, il pane</h3><p>A Savigliano, nel suo panificio, per assaggiare il Pan d’l’Alvà.</p><p><a href="https://www.facebook.com/reel/1919873425409023" target="_blank" rel="noopener">Guarda su Facebook</a> (3 minuti)</p></li>
 <li><a class="cop" href="https://www.facebook.com/reel/2000115450757917" target="_blank" rel="noopener" aria-label="Guarda il video: Renato Maunero, la robiola"><img src="img/granda-cherasco.jpg" width="437" height="596" loading="lazy" alt="Copertina del video: Tiziana Martino davanti all’arco di Cherasco"></a><h3>Renato Maunero, la robiola</h3><p>A Cherasco, dal produttore della Robiola De.Co. e dalle sue ragazze: le capre.</p><p><a href="https://www.facebook.com/reel/2000115450757917" target="_blank" rel="noopener">Guarda su Facebook</a> (3 minuti)</p></li>
 </ul>
-</div></section>
-
-<section class="sez" id="archivio"><div class="in">
-<h2>Da rileggere</h2>
-<div id="arch"></div>
 </div></section>
 
 <section class="sez fin"><div class="in">
@@ -387,9 +383,6 @@ const N=[
 ["2026-12-31","De.Co.","Le fözze di Ormea, pane quotidiano di montagna","Farina, latte e una piastra rovente: il pane dei giorni senza forno.","#deco","img/fozze.jpg"]];
 const dt=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString("it-IT",o),lun={day:"numeric",month:"long",year:"numeric"};
 document.getElementById("news").innerHTML=N.slice(0,4).map(n=>`<li><div class="q"><b>${n[1]}</b>${dt(n[0],lun)}</div><div><h3><a href="${n[4]}">${n[2]}</a></h3><p>${n[3]}</p></div>${n[5]?`<img src="${n[5]}" alt="" loading="lazy">`:""}</li>`).join("");
-let mese="",h="";
-for(const n of N){const m=dt(n[0],{month:"long",year:"numeric"});if(m!==mese){h+=(mese?"</ul>":"")+`<h3>${m[0].toUpperCase()+m.slice(1)}</h3><ul>`;mese=m}h+=`<li><span>${dt(n[0],lun)}</span><span>${n[1]}</span><a href="${n[4]}">${n[2]}</a></li>`}
-document.getElementById("arch").innerHTML=h+"</ul>";
 const B=[...document.querySelectorAll(".f button")];
 B.forEach(b=>b.addEventListener("click",()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));for(const l of [...L.children,...P.children])l.hidden=b.dataset.z&&l.dataset.z!==b.dataset.z;}));
 }
