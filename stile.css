@@ -148,3 +148,7 @@ nav:focus{outline:0}
 .altre ul{list-style:none;margin:0 0 18px;padding:0}.altre li{border-top:1px solid #d9c9cd;padding:14px 0}.altre li a{font-weight:600}.altre small{margin:0}
 @media(max-width:520px){.pag .ft{flex-direction:column}}
 .pag small{margin:-16px 0 24px}.altre small{margin:0}
+/* da non perdere */
+#scelti{background:var(--vino);color:#fff;padding:clamp(24px,4vw,44px);margin-bottom:clamp(36px,5vw,60px)}#scelti[hidden]{display:none}#scelti h3{color:var(--giallo);font-size:clamp(28px,3.6vw,42px);margin:0 0 24px}
+#scelti ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px 40px}#scelti li{border-top:1px solid #ffffff55;padding-top:16px}#scelti strong,#scelti b,#scelti span{display:block}#scelti strong{font:400 25px/1.2 "Bodoni Moda",Georgia,serif;margin-bottom:6px}#scelti b{color:var(--giallo);font-weight:600}
+.su{border:2px solid var(--giallo)}
