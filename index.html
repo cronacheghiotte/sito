@@ -142,6 +142,7 @@ h3{font-weight:500}
 .puntate .cop::after{content:"";position:absolute;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--vino) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/28px no-repeat}
 .puntate h3{margin:20px 0 8px}.puntate p{margin:0 0 8px}.puntate p a{font-weight:600}
 nav:focus{outline:0}
+.cd{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:10px}.cd button,.cd a{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:var(--vino);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.cd svg{flex:none}.cd span[hidden]{display:none}.cd span{display:flex;flex-wrap:wrap;gap:0 20px}.due .cd button,.due .cd a{color:var(--giallo)}.art .cd{margin-top:18px}
 .su{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;background:var(--vino);color:#fff;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 2px 10px rgba(34,20,26,.3)}
 .su[hidden]{display:none}.su:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}@media print{.su{display:none}}
 </style>
@@ -443,15 +444,24 @@ const prossimi=E.filter(e=>e[6]>=oggi),passati=E.filter(e=>e[6]<oggi).sort((a,b)
 const foto=f=>f?`<figure><img src="img/${f[0]}" alt="${f[1]}" width="${f[2]}" height="${f[3]}" style="width:min(100%,${Math.round(560*f[2]/f[3])}px);aspect-ratio:${f[2]}/${f[3]}" loading="lazy"><figcaption>${f[1]}</figcaption></figure>`:"";
 L.innerHTML=[["Cuneese","Nel Cuneese"],["Piemonte","In Piemonte"],["Italia","In Italia"]].map(([z,n])=>{const q=prossimi.filter(e=>e[0]===z);return q.length?`<li class="zona" data-z="${z}"><h3>${n}</h3>${foto(F[z])}</li>`+[...new Set(q.map(e=>e[7]))].map(c=>`<li class="cat" data-z="${z}"><h3>${c}</h3></li>`+q.filter(e=>e[7]===c).map(riga).join("")).join(""):""}).join("");P.innerHTML=passati.map(riga).join("");
 document.querySelector(".vecchi").hidden=!passati.length;document.getElementById("vuoto").hidden=!!prossimi.length;
-// Notizie: la più recente in cima. [data, sezione, titolo, riassunto, link, foto]
+// Notizie: la più recente in cima. [data, sezione, titolo, riassunto, link, foto, pagina da condividere]
+// La pagina da condividere è notizie/NOME.html, con la sua immagine img/condividi/NOME.jpg (1200x630)
 const N=[
-["2026-12-31","Pro Loco","Quarantotto calderoni, e nessuno paga","A Castiglione d’Asti la Fagiolata di San Defendente apre l’anno sabato 2 gennaio.","#proloco",""],
-["2026-12-31","Tradizioni","Anche un suono può essere De.Co.","Vottignasco ha riconosciuto i suoi zampognari. Domenica 3 gennaio suonano a Pianvignale.","#tradizioni",""],
-["2026-12-31","De.Co.","Il fagiolo che andava per mare","Il Pòis di Crava finiva nelle provviste delle navi. Lo hanno salvato gli orti di casa.","#pois","img/pois-crava.jpg"],
-["2026-12-31","Prossimi eventi","Pasta Day, il 24 febbraio tra Bra e Salmour","Al mattino il convegno al Centro Arpino, la sera i piatti degli studenti con il Grano Rosso.","#prossimi",""],
-["2026-12-31","De.Co.","Le fözze di Ormea, pane quotidiano di montagna","Farina, latte e una piastra rovente: il pane dei giorni senza forno.","#deco","img/fozze.jpg"]];
+["2026-12-31","Pro Loco","Quarantotto calderoni, e nessuno paga","A Castiglione d’Asti la Fagiolata di San Defendente apre l’anno sabato 2 gennaio.","#proloco","","fagiolata-castiglione"],
+["2026-12-31","Tradizioni","Anche un suono può essere De.Co.","Vottignasco ha riconosciuto i suoi zampognari. Domenica 3 gennaio suonano a Pianvignale.","#tradizioni","","zampognari-vottignasco"],
+["2026-12-31","De.Co.","Il fagiolo che andava per mare","Il Pòis di Crava finiva nelle provviste delle navi. Lo hanno salvato gli orti di casa.","#pois","img/pois-crava.jpg","pois-crava"],
+["2026-12-31","Prossimi eventi","Pasta Day, il 24 febbraio tra Bra e Salmour","Al mattino il convegno al Centro Arpino, la sera i piatti degli studenti con il Grano Rosso.","#prossimi","","pasta-day"],
+["2026-12-31","De.Co.","Le fözze di Ormea, pane quotidiano di montagna","Farina, latte e una piastra rovente: il pane dei giorni senza forno.","#deco","img/fozze.jpg","fozze-ormea"]];
 const dt=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString("it-IT",o),lun={day:"numeric",month:"long",year:"numeric"};
-document.getElementById("news").innerHTML=N.slice(0,4).map(n=>`<li><div class="q"><b>${n[1]}</b>${dt(n[0],lun)}</div><div><h3><a href="${n[4]}">${n[2]}</a></h3><p>${n[3]}</p></div>${n[5]?`<img src="${n[5]}" alt="" loading="lazy">`:""}</li>`).join("");
+const cond=n=>n[6]?`<div class="cd" data-p="${n[6]}" data-t="${n[2]}"><button type="button" aria-label="Condividi: ${n[2]}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>Condividi</button><span hidden></span></div>`:"";
+document.getElementById("news").innerHTML=N.slice(0,4).map(n=>`<li><div class="q"><b>${n[1]}</b>${dt(n[0],lun)}</div><div><h3><a href="${n[4]}">${n[2]}</a></h3><p>${n[3]}</p>${cond(n)}</div>${n[5]?`<img src="${n[5]}" alt="" loading="lazy">`:""}</li>`).join("");
+for(const n of N){const q=document.querySelector(n[4]),z=q&&(q.querySelector("article.c")||q.querySelector(".pross>div")||(q.matches("article")&&q));if(z)z.insertAdjacentHTML("beforeend",cond(n));}
+document.addEventListener("click",async v=>{const c=v.target.closest(".cd");if(!c)return;const u="https://www.cronacheghiotte.it/notizie/"+c.dataset.p+".html",t=c.dataset.t+" | da Cronache ghiotte",s=c.querySelector("span");
+if(v.target.closest("button[data-copia]")){const k=v.target.closest("button");try{await navigator.clipboard.writeText(t+" "+u);k.textContent="Link copiato"}catch{prompt("Copia il link:",u)}return}
+if(!v.target.closest("button"))return;
+if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title:t,text:t,url:u});return}catch(x){if(x.name==="AbortError")return}}
+if(!s.innerHTML)s.innerHTML=`<a href="https://wa.me/?text=${encodeURIComponent(t+" "+u)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}" target="_blank" rel="noopener">Facebook</a><button type="button" data-copia>Copia link</button>`;
+s.hidden=!s.hidden;});
 for(const a of document.querySelectorAll(".pross[data-fine]"))a.hidden=a.dataset.fine<oggi;
 document.getElementById("nopross").hidden=!!document.querySelector(".pross:not([hidden])");
 const B=[...document.querySelectorAll(".f button")];
