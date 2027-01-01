@@ -354,6 +354,7 @@ document.querySelector(".vecchi").hidden=!passati.length;document.getElementById
 // Notizie: la più recente in cima. [data, sezione, titolo, riassunto, link, foto, pagina da condividere]
 // Le pagine in notizie/ si creano con: python3 strumenti/pagine.py (legge ogni <div class="cd"> di questo file)
 const N=[
+["2027-01-01","Weekend","Cosa fare nel weekend, 2 e 3 gennaio","I miei cinque da non perdere, e poi presepi, feste e musei nel Cuneese, in Piemonte e in Italia.","notizie/weekend-2-e-3-gennaio.html","","weekend-2-e-3-gennaio"],
 ["2026-12-31","Pro Loco","Quarantotto calderoni, e nessuno paga","A Castiglione d’Asti la Fagiolata di San Defendente apre l’anno sabato 2 gennaio.","notizie/fagiolata-castiglione.html","","fagiolata-castiglione"],
 ["2026-12-31","Tradizioni","Anche un suono può essere De.Co.","Vottignasco ha riconosciuto i suoi zampognari. Domenica 3 gennaio suonano a Pianvignale.","notizie/zampognari-vottignasco.html","img/zampognari.webp","zampognari-vottignasco"],
 ["2026-12-31","De.Co.","Il fagiolo che andava per mare","Il Pòis di Crava finiva nelle provviste delle navi. Lo hanno salvato gli orti di casa.","notizie/pois-crava.html","img/pois-crava.webp","pois-crava"],
@@ -361,7 +362,7 @@ const N=[
 ["2026-12-31","De.Co.","Le fözze di Ormea, pane quotidiano di montagna","Farina, latte e una piastra rovente: il pane dei giorni senza forno.","notizie/fozze-ormea.html","img/fozze.webp","fozze-ormea"]];
 const dt=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString("it-IT",o),lun={day:"numeric",month:"long",year:"numeric"};
 const cond=n=>n[6]?`<div class="cd" data-p="${n[6]}" data-t="${n[2]}"></div>`:"";
-document.getElementById("news").innerHTML=N.slice(0,4).map(n=>`<li><div class="q"><b>${n[1]}</b>${dt(n[0],lun)}</div><div><h3><a href="${n[4]}">${n[2]}</a></h3><p>${n[3]}</p>${cond(n)}</div>${n[5]?`<img src="${n[5]}" alt="" loading="lazy">`:""}</li>`).join("");
+document.getElementById("news").innerHTML=N.slice(0,5).map(n=>`<li><div class="q"><b>${n[1]}</b>${dt(n[0],lun)}</div><div><h3><a href="${n[4]}">${n[2]}</a></h3><p>${n[3]}</p>${cond(n)}</div>${n[5]?`<img src="${n[5]}" alt="" loading="lazy">`:""}</li>`).join("");
 for(const a of document.querySelectorAll(".pross[data-fine]"))a.hidden=a.dataset.fine<oggi;
 document.getElementById("nopross").hidden=!!document.querySelector(".pross:not([hidden])");
 const B=[...document.querySelectorAll(".f button")];
