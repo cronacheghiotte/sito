@@ -73,6 +73,7 @@ nav a:hover{color:var(--vino);box-shadow:inset 0 -3px var(--giallo)}
 #lista b{font-weight:600;font-size:16px;line-height:1.5;color:var(--vino)}#lista p{margin:0}
 small{display:block;font-family:Figtree,sans-serif;line-height:1.5;margin-top:6px}
 #lista small,#weekend .firma{color:#4d3517}#lista li[hidden]{display:none}
+#lista li.cat{display:block;padding:34px 0 12px;border-top:0}#lista li.cat:first-child{padding-top:0}#lista li.cat h3{font-size:clamp(28px,3vw,36px);color:var(--vino);margin:0}#lista li.cat[hidden]{display:none}
 /* storie */
 .art{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:clamp(36px,7vw,110px);align-items:start}
 .art h2{margin-bottom:16px}.art .firma{margin-bottom:34px}.art .c>p:last-child{margin:0}
@@ -173,7 +174,7 @@ h3{font-weight:500}
 <ul id="lista"></ul>
 <p id="vuoto" hidden>I prossimi appuntamenti arrivano presto.</p>
 <details class="vecchi" hidden><summary>Weekend passati</summary><ul id="passati"></ul></details>
-<p class="firma" style="margin-top:18px">Programmi ricontrollati il 31 dicembre 2026, tranne Pontoglio, letto il 27. Prima di partire chiedi sempre conferma agli organizzatori.</p>
+<p class="firma" style="margin-top:18px">Programmi controllati tra il 31 dicembre 2026 e il 1° gennaio 2027, tranne Pontoglio, letto il 27 dicembre. Prima di partire chiedi sempre conferma agli organizzatori.</p>
 </div></section>
 
 <section class="sez deco" id="deco"><div class="in art">
@@ -303,21 +304,29 @@ h3{font-weight:500}
 <script>
 {
 const E=[
-["Cuneese","Domenica 3","10-17","Pianvignale di Frabosa Sottana","Presepe vivente con gli zampognari","Antichi mestieri, polenta, gnocchetti di castagne al raschera. Ingresso libero e navetta gratuita.","2027-01-03"],
-["Cuneese","Da venerdì 1 a domenica 3","","Acceglio","Festival del Putagè","Tre giorni dedicati alla stufa a legna. Sabato alle 20 bollito misto, domenica alle 15 l’incanto delle candele.","2027-01-03"],
-["Cuneese","Sabato 2","16.30 e 21","Ormea","Un libro e una banda","Si presenta “Cartiera dentro”. La sera, concerto del Corpo Bandistico Alta Val Tanaro.","2027-01-02"],
-["Cuneese","Domenica 3","11.30 e pomeriggio","Racconigi","Natale in Casa Savoia","Le feste a corte raccontate nel Castello Reale. Visita guidata 5 euro, ingresso gratuito. Chiedi conferma dell’orario del pomeriggio.","2027-01-03"],
-["Piemonte","Sabato 2","dalle 10.45","Castiglione d’Asti","Fagiolata di San Defendente","Quarantotto calderoni sul fuoco. Distribuzione gratuita alle 12.","2027-01-02"],
-["Piemonte","Domenica 3","18-19.30","Pragelato (TO)","Fiaccolata della Befana","Discesa sulla pista Baby, poi cioccolata calda e vin brulé.","2027-01-03"],
-["Piemonte","Fino al 10 gennaio","","Crodo (VB)","Presepi sull’acqua","Settantuno presepi lungo un percorso all’aperto.","2027-01-10"],
-["Italia","Domenica 3","dalle 12","Pettorano sul Gizio (AQ)","La polenta dei carbonai","In piazza con la Pro Loco, con carne di maiale o con i mugnoli.","2027-01-03"],
-["Italia","Domenica 3","9-13","Sommacampagna (VR)","Il broccoletto di Custoza","Mercato della Terra in piazza della Repubblica: apre la 25ª rassegna.","2027-01-03"],
-["Italia","Dal 4 al 17 gennaio","","Pontoglio (BS)","Sagra del Casoncello De.Co.","Il raviolo del paese nei ristoranti aderenti.","2027-01-17"]];
+["Cuneese","Sabato 2","10","Ostana","Caccia alle masche","Per le famiglie, con partenza dal Rifugio Galaberna.","2027-01-02","Per bambini"],
+["Cuneese","Sabato 2","17","Cuneo, Officina Santachiara","Quadrotto, Tondino e la Luna","Spettacolo di teatro, dai 4 anni.","2027-01-02","Per bambini"],
+["Cuneese","Domenica 3","10-12.30 e 14.30-17.30","Savigliano, Museo Ferroviario Piemontese","Aspettando la Befana","Visita guidata ai treni storici e giri sul trenino per i bambini.","2027-01-03","Per bambini"],
+["Cuneese","Domenica 3","17.30","Cuneo, Officina Santachiara","Gretel, Hansel e la strega Clodoalda","Spettacolo di teatro, dai 4 anni.","2027-01-03","Per bambini"],
+["Cuneese","Domenica 3","10-17","Pianvignale di Frabosa Sottana","Presepe vivente con gli zampognari","Antichi mestieri, polenta, gnocchetti di castagne al raschera. Ingresso libero e navetta gratuita.","2027-01-03","Presepi"],
+["Cuneese","Domenica 3 e mercoledì 6","14.30-17","Piozzo","Il presepe delle zucche","Nella chiesa di San Giovanni Decollato, con i personaggi fatti di zucche essiccate.","2027-01-06","Presepi"],
+["Piemonte","Fino al 10 gennaio","","Crodo (VB)","Presepi sull’acqua","Settantuno presepi lungo un percorso all’aperto.","2027-01-10","Presepi"],
+["Cuneese","Sabato 2","16.30","Ormea","“Cartiera dentro”","La presentazione del libro.","2027-01-02","Cultura e musei"],
+["Cuneese","Domenica 3","11.30 e pomeriggio","Racconigi","Natale in Casa Savoia","Le feste a corte raccontate nel Castello Reale. Visita guidata 5 euro, ingresso gratuito. Chiedi conferma dell’orario del pomeriggio.","2027-01-03","Cultura e musei"],
+["Cuneese","Sabato 2","21","Ormea","Corpo Bandistico Alta Val Tanaro","Il concerto della banda.","2027-01-02","Musica"],
+["Cuneese","Da venerdì 1 a domenica 3","","Acceglio","Festival del Putagè","Tre giorni dedicati alla stufa a legna. Sabato alle 20 bollito misto, domenica alle 15 l’incanto delle candele.","2027-01-03","A tavola"],
+["Piemonte","Sabato 2","dalle 10.45","Castiglione d’Asti","Fagiolata di San Defendente","Quarantotto calderoni sul fuoco. Distribuzione gratuita alle 12.","2027-01-02","A tavola"],
+["Italia","Domenica 3","dalle 12","Pettorano sul Gizio (AQ)","La polenta dei carbonai","In piazza con la Pro Loco, con carne di maiale o con i mugnoli.","2027-01-03","A tavola"],
+["Italia","Domenica 3","9-13","Sommacampagna (VR)","Il broccoletto di Custoza","Mercato della Terra in piazza della Repubblica: apre la 25ª rassegna.","2027-01-03","A tavola"],
+["Italia","Dal 4 al 17 gennaio","","Pontoglio (BS)","Sagra del Casoncello De.Co.","Il raviolo del paese nei ristoranti aderenti.","2027-01-17","A tavola"],
+["Cuneese","Sabato 2","14.30","Ostana","Chapalo Chapalo","Festa all’Ala comunale, tra musica e cattura di masca e mascone.","2027-01-02","Feste"],
+["Piemonte","Domenica 3","18-19.30","Pragelato (TO)","Fiaccolata della Befana","Discesa sulla pista Baby, poi cioccolata calda e vin brulé.","2027-01-03","Feste"]];
 const L=document.getElementById("lista");
 const P=document.getElementById("passati"),oggi=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome"}).format(new Date());
-const riga=e=>`<li data-z="${e[0]}"><b>${e[1]}${e[2]?"<br>"+(/^[\d]/.test(e[2])?"ore ":"")+e[2]:""}</b><h3>${e[4]}<small>${e[3]}</small></h3><p>${e[5]}</p></li>`;
+const riga=e=>`<li class="ap" data-z="${e[0]}" data-c="${e[7]}"><b>${e[1]}${e[2]?"<br>"+(/^[\d]/.test(e[2])?"ore ":"")+e[2]:""}</b><h3>${e[4]}<small>${e[3]}</small></h3><p>${e[5]}</p></li>`;
 const prossimi=E.filter(e=>e[6]>=oggi),passati=E.filter(e=>e[6]<oggi).sort((a,b)=>b[6].localeCompare(a[6]));
-L.innerHTML=prossimi.map(riga).join("");P.innerHTML=passati.map(riga).join("");
+const cat=[...new Set(E.map(e=>e[7]))];
+L.innerHTML=cat.map(c=>{const r=prossimi.filter(e=>e[7]===c);return r.length?`<li class="cat" data-c="${c}"><h3>${c}</h3></li>`+r.map(riga).join(""):""}).join("");P.innerHTML=passati.map(riga).join("");
 document.querySelector(".vecchi").hidden=!passati.length;document.getElementById("vuoto").hidden=!!prossimi.length;
 // Notizie: la più recente in cima. [data, sezione, titolo, riassunto, link, foto]
 const N=[
@@ -332,7 +341,7 @@ let mese="",h="";
 for(const n of N){const m=dt(n[0],{month:"long",year:"numeric"});if(m!==mese){h+=(mese?"</ul>":"")+`<h3>${m[0].toUpperCase()+m.slice(1)}</h3><ul>`;mese=m}h+=`<li><span>${dt(n[0],lun)}</span><span>${n[1]}</span><a href="${n[4]}">${n[2]}</a></li>`}
 document.getElementById("arch").innerHTML=h+"</ul>";
 const B=[...document.querySelectorAll(".f button")];
-B.forEach(b=>b.addEventListener("click",()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));for(const l of [...L.children,...P.children])l.hidden=b.dataset.z&&l.dataset.z!==b.dataset.z}));
+B.forEach(b=>b.addEventListener("click",()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));for(const l of [...L.querySelectorAll(".ap"),...P.children])l.hidden=b.dataset.z&&l.dataset.z!==b.dataset.z;for(const t of L.querySelectorAll(".cat"))t.hidden=![...L.querySelectorAll(".ap")].some(l=>!l.hidden&&l.dataset.c===t.dataset.c)}));
 }
 </script>
 </body>
