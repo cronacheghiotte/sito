@@ -141,6 +141,9 @@ h3{font-weight:500}
 .puntate .cop{position:relative;display:block}.puntate img{display:block;width:100%;height:auto;aspect-ratio:425/580;object-fit:cover}
 .puntate .cop::after{content:"";position:absolute;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--vino) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/28px no-repeat}
 .puntate h3{margin:20px 0 8px}.puntate p{margin:0 0 8px}.puntate p a{font-weight:600}
+nav:focus{outline:0}
+.su{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;background:var(--vino);color:#fff;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 2px 10px rgba(34,20,26,.3)}
+.su[hidden]{display:none}.su:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}@media print{.su{display:none}}
 </style>
 </head>
 <body>
@@ -149,7 +152,7 @@ h3{font-weight:500}
 <div class="sotto"><span>Il giornale dei nostri paesi</span><span>Aggiornato il 1° gennaio 2027</span></div>
 <a class="testata" href="#inizio">Cronache ghiotte</a>
 <p class="autrice">a cura di Tiziana Martino</p>
-<nav aria-label="Sezioni"><a href="#notizie">Notizie</a><a href="#deco">De.Co.</a><a href="#weekend">Weekend</a><a href="#comuni">L’associazione</a><a href="#prossimi">Prossimi eventi</a><a href="#eventi">In giro per paesi</a><a href="#granda">I video</a><a href="#collabora">Scrivi con noi</a><a href="#chi">Chi sono</a></nav>
+<nav id="menu" tabindex="-1" aria-label="Sezioni"><a href="#notizie">Notizie</a><a href="#deco">De.Co.</a><a href="#weekend">Weekend</a><a href="#comuni">L’associazione</a><a href="#prossimi">Prossimi eventi</a><a href="#eventi">In giro per paesi</a><a href="#granda">I video</a><a href="#collabora">Scrivi con noi</a><a href="#chi">Chi sono</a></nav>
 </div></header>
 
 <main id="inizio">
@@ -455,5 +458,7 @@ const B=[...document.querySelectorAll(".f button")];
 B.forEach(b=>b.addEventListener("click",()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));for(const l of [...L.children,...P.children])l.hidden=b.dataset.z&&l.dataset.z!==b.dataset.z;}));
 }
 </script>
+<a class="su" href="#menu" hidden><span aria-hidden="true">↑</span>Menu</a>
+<script>(function(){var b=document.querySelector('.su'),n=document.getElementById('menu');if(!('IntersectionObserver' in window)){b.hidden=false;return}new IntersectionObserver(function(e){b.hidden=e[e.length-1].isIntersecting}).observe(n)})()</script>
 </body>
 </html>
