@@ -10,141 +10,9 @@
 <meta property="og:title" content="Cronache ghiotte, il giornale dei nostri paesi"><meta property="og:description" content="Cronache ghiotte, il giornale dei nostri paesi: De.Co., Pro Loco, tradizioni e cosa fare nel weekend. A cura di Tiziana Martino.">
 <meta property="og:url" content="https://www.cronacheghiotte.it/"><meta property="og:image" content="https://www.cronacheghiotte.it/img/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Figtree:wght@400;500;600&display=swap">
-<style>
-:root{--ink:#22141a;--soft:#6b555d;--line:#e3d9dc;--vino:#7a1231;--giallo:#ffc93c}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:400 17px/1.7 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.testata,.autrice,.gg,footer .m{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,5vw,58px)}h3{font-size:clamp(23px,2.5vw,30px);line-height:1.15}
-p{margin:0 0 1.1em;max-width:64ch}a{color:var(--vino);text-underline-offset:4px;text-decoration-thickness:1px}
-img{display:block;width:100%;height:auto}
-:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
-.in{max-width:1240px;margin:auto;padding-inline:clamp(20px,5vw,56px)}
-.sez{padding-block:clamp(60px,9vw,120px)}
-.firma,small{font-size:15px;color:var(--soft)}
-.k{font-weight:600;font-size:16px;color:var(--vino);margin:0 0 14px}
-/* testata */
-header{text-align:center}
-.sotto{display:flex;justify-content:space-between;gap:16px;padding-block:16px;font-size:15px;color:var(--soft)}
-.sotto span:last-child{text-align:right}
-.testata{display:block;font-size:clamp(42px,11.2vw,148px);line-height:1;letter-spacing:-.025em;color:var(--vino);text-decoration:none;white-space:nowrap;padding-top:clamp(6px,2vw,20px)}
-.autrice{font-style:italic;font-size:clamp(20px,2.4vw,28px);margin:10px auto clamp(20px,3vw,34px)}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(18px,4vw,48px);border-block:1px solid var(--line)}
-nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:16px;padding:13px 0;min-height:44px}
-nav a:hover{color:var(--vino);box-shadow:inset 0 -3px var(--giallo)}
-/* apertura */
-.apre{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin-top:clamp(20px,3vw,36px)}
-.apre>img{height:clamp(420px,58vw,740px);object-fit:cover}
-.apre .t{background:var(--vino);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(32px,6vw,96px) clamp(24px,5vw,80px)}
-.apre h1{font-size:clamp(40px,5.4vw,76px);line-height:1.02}
-.apre .k{color:var(--giallo)}.apre p:not(.k){font-size:19px;margin:24px 0 30px;max-width:40ch}
-.b{background:var(--giallo);color:var(--ink);text-decoration:none;font-weight:600;padding:13px 26px}
-.b:hover{background:#fff}
-/* notizie e archivio */
-#notizie{padding-bottom:0}
-#notizie h2,#archivio h2{margin-bottom:clamp(24px,3vw,40px)}
-#news,#arch ul,#passati{list-style:none;margin:0;padding:0}
-#news li{display:grid;grid-template-columns:170px minmax(0,1fr) 200px;gap:8px 36px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
-#news .q{font-size:15px;line-height:1.5;color:var(--soft)}#news .q b{display:block;font-weight:600;color:var(--vino);font-size:16px}
-#news h3{margin-bottom:8px}#news p{margin:0}
-#news h3 a{color:var(--ink);text-decoration:none}#news h3 a:hover{color:var(--vino);text-decoration:underline}
-#news img{aspect-ratio:4/3;object-fit:cover}
-.tutte{display:inline-block;margin-top:10px;padding:10px 0;font-weight:600}
-#archivio{padding-top:0}#arch h3{margin:0 0 12px;color:var(--vino)}#arch ul+h3{margin-top:40px}
-#arch li{display:grid;grid-template-columns:170px 150px minmax(0,1fr);gap:2px 24px;padding:14px 0;border-top:1px solid var(--line)}
-#arch span{font-size:15px;color:var(--soft)}#arch a{font-weight:500}
-.vecchi{margin-top:28px}.vecchi summary{cursor:pointer;font-weight:600;padding:12px 0;color:var(--vino)}
-#passati li{display:grid;grid-template-columns:170px minmax(0,1.15fr) minmax(0,1.3fr);gap:6px 36px;padding:24px 0;border-top:1px solid #22141a40}
-#passati li[hidden],.vecchi[hidden],#vuoto[hidden]{display:none}#passati b{font-weight:600;font-size:16px;line-height:1.5;color:var(--vino)}#passati p{margin:0}#passati small{color:#4d3517}
-@media(max-width:820px){#passati li,#arch li{grid-template-columns:minmax(0,1fr)}#news li{grid-template-columns:minmax(0,1fr) 110px;gap:8px 18px}#news .q{grid-column:1/-1}#news .q b{display:inline;margin-right:8px}#news li>div:nth-child(2):last-child{grid-column:1/-1}}
-/* presentazione */
-.pres .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:end}
-.pres p:last-child{margin:0}.pres a{font-weight:600;overflow-wrap:anywhere}
-.com{background:var(--vino);color:#fff}.com h2{color:#fff;max-width:24ch}.com .ap0{max-width:56ch;margin:22px 0 0;font-size:20px}.com ul{list-style:none;margin:44px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:30px 36px}.com li{border-top:2px solid var(--giallo);padding-top:16px}.com h3{color:var(--giallo);margin:0 0 8px}.com li p,.com>.in>p{margin-bottom:0}.com .as{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:26px}.com .bg{background:var(--giallo);color:var(--ink);font-weight:600;font-size:18px;text-decoration:none;border:0;padding:15px 30px}.com .bg:hover,.com .bg:focus-visible{background:#fff}.com .ct{font-size:clamp(21px,2.6vw,28px);margin-bottom:12px;overflow-wrap:anywhere}.com a{color:var(--giallo)}
-#granda h2{margin-bottom:18px}
-.col{background:var(--giallo)}.col .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px clamp(36px,6vw,90px);align-items:start}.col h2{grid-column:1/-1;margin:0}.col .ap0{font-size:20px;margin:0 0 26px}.col a{color:var(--vino);font-weight:600;overflow-wrap:anywhere}.col .bt{display:inline-block;background:var(--vino);color:#fff;text-decoration:none;border:0;padding:16px 28px;font-size:18px;margin-bottom:22px}.col .bt:hover,.col .bt:focus-visible{background:var(--ink)}.col ul{list-style:none;margin:0;padding:0}.col li{border-top:1px solid #22141a55;padding:14px 0}.col li b{display:block;color:var(--vino)}@media(max-width:820px){.col .in{grid-template-columns:minmax(0,1fr)}}
-.pross[hidden]{display:none}.pross+.pross{margin-top:18px}@media(min-width:900px){nav{column-gap:30px!important}}.inv{margin-top:30px}#prossimi{padding-bottom:0}
-.fin .seg{display:block!important;margin-top:clamp(48px,7vw,90px)}.seg h2{margin-bottom:12px}.sos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}.so{display:block;background:var(--vino);color:#fff;text-decoration:none;border:0;padding:22px 26px;font-size:18px}.so b{display:block;font:400 30px/1.2 "Bodoni Moda",Georgia,serif;color:var(--giallo)}.so:hover,.so:focus-visible{background:var(--ink)}
-.fatti .rac{grid-column:1/-1;margin-top:10px}.rac summary{cursor:pointer;font-weight:600;color:var(--vino);min-height:44px;padding:10px 0}.rac>div{max-width:74ch;padding:6px 0 10px}.rac img{display:block;width:100%;max-width:460px;height:auto;margin:16px 0}.rac h4{font:400 24px/1.2 "Bodoni Moda",Georgia,serif;color:var(--vino);margin:26px 0 6px}.fatti .rac p{margin:0 0 12px}
-/* weekend */
-#weekend{background:var(--giallo)}
-.wt{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:end;margin-bottom:34px}
-.f{display:flex;flex-wrap:wrap;gap:6px 22px}
-.f button{font:500 16px Figtree,sans-serif;min-height:44px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink);cursor:pointer}
-.f button[aria-pressed=true]{border-color:var(--vino);color:var(--vino);font-weight:600}
-#lista{list-style:none;margin:0;padding:0}
-#lista li{display:grid;grid-template-columns:170px minmax(0,1.15fr) minmax(0,1.3fr);gap:6px 36px;padding:24px 0;border-top:1px solid #22141a40}
-#lista b{font-weight:600;font-size:16px;line-height:1.5;color:var(--vino)}#lista p{margin:0}
-small{display:block;font-family:Figtree,sans-serif;line-height:1.5;margin-top:6px}
-#lista small,#weekend .firma{color:#4d3517}#lista li[hidden]{display:none}
-#lista li.cat{display:block;padding:34px 0 12px;border-top:0}#lista li.zona{display:block;border-top:3px solid var(--vino);padding:16px 0 6px;margin-top:56px}#lista li.zona:first-child{margin-top:0}#lista li.zona[hidden]{display:none}#lista li.zona h3{font-size:clamp(36px,5vw,56px);color:var(--vino);margin:0}#lista li.cat h3{font-size:clamp(26px,2.6vw,32px);color:var(--vino);margin:0}#lista li.cat[hidden]{display:none}#lista figure{margin:16px 0 0}#lista figure img{display:block;width:auto;height:auto;max-width:100%;max-height:560px}#lista figcaption{font-size:14px;color:#4d3517;margin-top:6px}.dc{font-style:normal;font-weight:600;font-size:13px;background:var(--vino);color:#fff;padding:2px 8px;margin-left:10px;white-space:nowrap}
-/* storie */
-.art{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:clamp(36px,7vw,110px);align-items:start}
-.art h2{margin-bottom:16px}.art .firma{margin-bottom:34px}.art .c>p:last-child{margin:0}
-.art .c>p:nth-of-type(2)::first-letter{font:400 92px/.74 "Bodoni Moda",Georgia,serif;float:left;padding:9px 12px 0 0;color:var(--vino)}
-aside{border-top:3px solid var(--vino);padding-top:22px}
-aside h3{margin-bottom:12px}aside dl{margin:0 0 40px}aside dt{font-weight:600;color:var(--vino);margin-top:14px}aside dd{margin:0}
-aside p{margin-bottom:14px}aside a{font-weight:600}
-.pois{padding-top:0}.pois .in{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr)}
-.pois .in>img{height:100%;min-height:420px;max-height:760px;object-fit:cover}
-.pois aside{grid-column:1/-1}.pois aside dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;grid-auto-flow:column;grid-template-rows:auto auto;margin:0}
-/* pro loco, tradizioni */
-.due{background:var(--vino);color:#fff}
-.due .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,8vw,120px)}
-.due h2{font-size:clamp(32px,4.2vw,52px);margin-bottom:22px}.due .k{color:var(--giallo)}.due p:last-child{margin:0}
-/* eventi */
-.ev h2{margin-bottom:clamp(28px,4vw,48px)}
-.pross{background:var(--giallo);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(28px,6vw,88px);align-items:center}
-.gg{font-size:clamp(96px,15vw,200px);line-height:.8;letter-spacing:-.04em;color:var(--vino)}
-.gg span{display:block;font-size:24px;line-height:1.2;letter-spacing:0;margin-top:20px}
-.pross h3{font-size:clamp(32px,4vw,48px)}.pross p:last-child{margin:14px 0 0}
-.fatti{list-style:none;margin:clamp(48px,7vw,88px) 0 0;padding:0}
-.fatti li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px clamp(28px,6vw,88px);padding:clamp(32px,5vw,64px) 0;border-top:1px solid var(--line)}
-.fatti li>b{grid-column:1/-1;font-weight:600;color:var(--vino)}
-.fatti h3{font-size:clamp(28px,3.4vw,42px)}.fatti p{margin:0}
-.ft{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(10px,1.6vw,20px);margin-top:24px}
-.ft img{height:clamp(220px,33vw,430px);object-fit:cover}
-.rit{max-width:340px;margin-top:20px}.lar{margin-top:24px}
-.giu{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);border-top:3px solid var(--vino);padding-top:34px}
-.giu h3{margin-bottom:14px}.giu a{font-weight:600;overflow-wrap:anywhere}.giu p:last-child{margin:0}
-/* chiusura */
-.fin{background:#faf5f3}
-.fin .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(48px,8vw,120px);align-items:start}
-.fin #chi{order:-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 clamp(24px,3vw,44px)}
-#chi h2{grid-column:1/-1;margin-bottom:28px}#chi img{grid-row:2/5}#voci h2{margin-bottom:28px}
-.fin ul{margin:0;padding:0;list-style:none}.fin li{padding:16px 0;border-top:1px solid #d9c9cd}.fin li b{display:block;font-weight:600;color:var(--vino)}
-footer{background:var(--vino);color:#fff;padding-block:clamp(48px,7vw,88px)}
-footer .m{font-size:clamp(32px,5.4vw,68px);color:var(--giallo);margin-bottom:34px;max-width:none}
-footer a{color:var(--giallo)}footer p{font-size:15px;max-width:90ch}footer p:last-child{margin:0}
-@media(max-width:820px){
-.apre,.pres .in,.art,.pois .in,.due .in,.fin .in{grid-template-columns:minmax(0,1fr)}
-.apre>img{height:min(100vw,560px)}
-.pois .in>img{height:auto;min-height:0;aspect-ratio:1}
-.pois aside dl{display:block}
-#lista li,.pross,.fatti li,.giu{grid-template-columns:minmax(0,1fr)}
-.fatti p{margin-top:12px}
-}
-@media(max-width:520px){.fin #chi{display:block}#chi img{margin-bottom:22px}.ft{grid-template-columns:minmax(0,1fr)}.ft img{height:auto}.sotto{font-size:14px}nav{gap:0 18px}nav a{font-size:15px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.autrice{margin-top:clamp(12px,2.6vw,34px)}
-h3{font-weight:500}
-.ft{display:flex}.ft img{height:auto;object-fit:fill}
-@media(max-width:520px){.sotto{font-size:13px;gap:8px}.sotto span{white-space:nowrap}.ft{flex-direction:column}.ft img{flex:none!important}}
-.tappe{margin:48px 0 72px}.tappe h4{margin:36px 0 18px;font-size:1.05rem}
-.tappe ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:40px 28px}
-.tappe img,.nofoto{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;margin:0 0 12px}
-.nofoto{display:grid;place-items:center;background:var(--vino);color:var(--giallo);font-family:Georgia,serif;font-size:28px;text-align:center}
-.tappe li b{display:block;color:var(--vino);font-size:.85rem;font-weight:600}.tappe strong{display:block;margin-top:2px}.tappe small{display:block;color:var(--soft);margin:2px 0 6px}.tappe p{margin:0;font-size:.95rem}
-.puntate{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:48px 32px}
-.puntate .cop{position:relative;display:block}.puntate img{display:block;width:100%;height:auto;aspect-ratio:425/580;object-fit:cover}
-.puntate .cop::after{content:"";position:absolute;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--vino) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/28px no-repeat}
-.puntate h3{margin:20px 0 8px}.puntate p{margin:0 0 8px}.puntate p a{font-weight:600}
-nav:focus{outline:0}
-.su{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;background:var(--vino);color:#fff;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 2px 10px rgba(34,20,26,.3)}
-.su[hidden]{display:none}.su:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}@media print{.su{display:none}}
-</style>
+<link rel="preload" href="font/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Cronache ghiotte","url":"https://www.cronacheghiotte.it/","inLanguage":"it"}</script>
 </head>
 <body>
 
@@ -162,7 +30,7 @@ nav:focus{outline:0}
 <p class="k">La storia di copertina</p>
 <h1>Il pane che nasceva sulla stufa</h1>
 <p>Il forno del paese si accendeva una volta alla settimana. Negli altri giorni, a Ormea, c’erano le fözze: farina, latte e una piastra rovente.</p>
-<a class="b" href="#deco">Leggi la storia</a>
+<a class="b" href="notizie/fozze-ormea.html">Leggi la storia</a>
 </div></section>
 
 <section class="sez" id="notizie"><div class="in">
@@ -188,12 +56,13 @@ nav:focus{outline:0}
 
 <section class="sez deco" id="deco"><div class="in art">
 <article class="c">
-<h2>Le fözze di Ormea, pane quotidiano di montagna</h2>
+<h2><a href="notizie/fozze-ormea.html">Le fözze di Ormea, pane quotidiano di montagna</a></h2>
 <p class="firma">De.Co. del Comune di Ormea (Cuneo), di Tiziana Martino</p>
 <p>In montagna il pane vero si cuoceva una volta alla settimana, nel forno comune della borgata. Per gli altri giorni serviva qualcosa di veloce, da fare in casa e capace di durare. Le fözze sono nate così.</p>
 <p>L’impasto è semplice: farina bianca o appena integrale, latte oppure panna, un pizzico di bicarbonato e uno di sale. Si tira una sfoglia alta circa un centimetro, si taglia a quadrati o a rettangoli e si appoggia sulla piastra della stufa a legna. Chi non aveva la stufa usava una pietra sopra il fuoco del camino.</p>
 <p>Erano il pane di tutti i giorni e andavano d’accordo con qualunque companatico. Oggi le trovi spesso con il lardo o con il bruzzu, la crema di ricotta fermentata che cambia carattere secondo gli ingredienti e il tempo.</p>
 <p>Il Comune di Ormea le ha riconosciute De.Co.: sono nate qui.</p>
+<div class="cd" data-p="fozze-ormea" data-t="Le fözze di Ormea, pane quotidiano di montagna"></div>
 </article>
 <aside>
 <h3>La carta d’identità</h3>
@@ -209,12 +78,13 @@ nav:focus{outline:0}
 <img src="img/pois-crava.jpg" width="443" height="500" loading="lazy" alt="Una ciotola di coccio piena di fagioli secchi con il cartellino Pois d’Crava, tra zucche, porri e carote">
 
 <article class="c">
-<h2>Il fagiolo che andava per mare</h2>
+<h2><a href="notizie/pois-crava.html">Il fagiolo che andava per mare</a></h2>
 <p class="firma">De.Co. del Comune di Rocca de’ Baldi (Cuneo), di Tiziana Martino</p>
 <p>A Crava, in autunno, si andava alla Fiera del Fagiolo. Fino agli anni Sessanta era un mercato importante e i compratori arrivavano soprattutto dalla Liguria: cercavano il faseu pòis, secco, per le provviste delle navi. Altri lo portavano ai mercati generali di Milano e nel Centro Italia.</p>
 <p>Nei campi cresceva insieme al mais, che gli faceva da sostegno. Se ne raccoglieva poco e con fatica, ma era ben pagato. Dagli anni Settanta le macchine non riuscivano a lavorare due colture insieme, e sulle navi arrivarono nuovi modi di conservare il cibo. Il commercio finì quasi del tutto.</p>
 <p>Il pòis no. È rimasto negli orti di chi lo coltivava per casa, e così il seme si è salvato. Oggi il Pòis di Crava è una De.Co. del Comune di Rocca de’ Baldi.</p>
 <p>Il 27 settembre 2026 mi hanno invitata a parlarne proprio lì, all’Antica Fiera del Fagiolo. Sui tavoli c’erano 350 varietà di fagioli. Quella di casa stava in una ciotola di coccio, con il nome scritto a mano.</p>
+<div class="cd" data-p="pois-crava" data-t="Il fagiolo che andava per mare"></div>
 </article>
 <aside>
 <h3>La carta d’identità</h3>
@@ -225,13 +95,15 @@ nav:focus{outline:0}
 <section class="sez due"><div class="in">
 <article id="proloco">
 <p class="k">Pro Loco</p>
-<h2>Quarantotto calderoni, e nessuno paga</h2>
+<h2><a href="notizie/fagiolata-castiglione.html">Quarantotto calderoni, e nessuno paga</a></h2>
 <p>A Castiglione d’Asti l’anno comincia con oltre quattro quintali di fagioli e costine sul fuoco vivo. È la Fagiolata di San Defendente, un gesto che risale al Duecento: sabato 2 gennaio la messa alle 10.45, la sfilata dei Batì alle 11.30, la benedizione e la distribuzione gratuita alle 12. Chi vuole lascia un’offerta in beneficenza.</p>
+<div class="cd" data-p="fagiolata-castiglione" data-t="Quarantotto calderoni, e nessuno paga"></div>
 </article>
 <article id="tradizioni">
 <p class="k">Tradizioni</p>
-<h2>Anche un suono può essere De.Co.</h2>
+<h2><a href="notizie/zampognari-vottignasco.html">Anche un suono può essere De.Co.</a></h2>
 <p>Vottignasco ha riconosciuto i suoi zampognari con la delibera n. 48 del 7 ottobre 2025. Domenica 3 gennaio suonano al presepe vivente di Pianvignale, dalle 10 alle 17: una denominazione comunale che non si mangia, si ascolta.</p>
+<div class="cd" data-p="zampognari-vottignasco" data-t="Anche un suono può essere De.Co."></div>
 </article>
 </div></section>
 
@@ -249,7 +121,7 @@ nav:focus{outline:0}
 
 <section class="sez ev" id="prossimi"><div class="in">
 <h2>Prossimi eventi</h2>
-<article class="pross" data-fine="2027-02-24"><p class="gg">24<span>febbraio 2027</span></p><div><h3>Pasta Day</h3><p>Al mattino, dalle 10.30 alle 13.30, il convegno al Centro Arpino di Bra con l’Istituto Alberghiero Velso Mucci: io parlo di De.Co. e piccoli Comuni. Alle 19.30, a Salmour, la premiazione degli studenti e i loro piatti con il Grano Rosso.</p></div></article>
+<article class="pross" data-fine="2027-02-24"><p class="gg">24<span>febbraio 2027</span></p><div><h3><a href="notizie/pasta-day.html">Pasta Day</a></h3><p>Al mattino, dalle 10.30 alle 13.30, il convegno al Centro Arpino di Bra con l’Istituto Alberghiero Velso Mucci: io parlo di De.Co. e piccoli Comuni. Alle 19.30, a Salmour, la premiazione degli studenti e i loro piatti con il Grano Rosso.</p><div class="cd" data-p="pasta-day" data-t="Pasta Day, il 24 febbraio tra Bra e Salmour"></div></div></article>
 <p id="nopross" hidden>I prossimi appuntamenti arrivano presto.</p>
 <p class="inv">Vuoi invitarmi nel tuo paese a parlare di De.Co.? Scrivimi a <a href="mailto:cronacheghiotte@gmail.com">cronacheghiotte@gmail.com</a>.</p>
 </div></section>
@@ -257,8 +129,8 @@ nav:focus{outline:0}
 <section class="sez ev" id="eventi"><div class="in">
 <h2>In giro per paesi</h2>
 <ul class="fatti">
-<li><b>21 novembre 2026</b><h3>Fiera Napoleonica<small>Narzole, 215ª edizione</small></h3><p>Mi hanno invitata il sindaco Livio Taricco, il vicesindaco Flavio Curti e l’amministrazione comunale, e c’ero per l’Associazione Nazionale Denominazioni Comunali. In teatro la conferenza dell’ammiraglio Luca Meineri, poi la consegna del Napoleone d’oro ad Alberto Cirio, presidente della Regione Piemonte. Con la Società Filarmonica Narzolese e il Gruppo Storico del Terzo Stato.</p><div class="ft"><img src="img/narzole-selfie.jpg" width="850" height="786" loading="lazy" alt="Tiziana Martino scatta un selfie con Alberto Cirio, presidente della Regione Piemonte, davanti alla banda" style="flex:1.081 1 0"><img src="img/narzole-premio.jpg" width="850" height="786" loading="lazy" alt="Alberto Cirio mostra una moneta accanto a un uomo con la fascia tricolore" style="flex:1.081 1 0"></div><div class="ft"><img src="img/narzole-sala.jpg" width="850" height="398" loading="lazy" alt="Foto di gruppo in sala con i sindaci in fascia tricolore, la banda e i figuranti in divisa storica" style="flex:2.136 1 0"></div></li>
-<li><b>7 novembre 2026</b><h3>Le De.Co. per la tutela della filiera dell’olio<small>XXVIII Sagra dell’Olio d’Oliva, Aula consiliare di Cervino (Caserta)</small></h3><p>Dal Cuneese alla Valle di Suessola, per parlare di De.Co. e di oleoturismo alla tavola rotonda guidata dal giornalista Domenico Letizia. Mi hanno invitata il sindaco Giuseppe Vinciguerra e il presidente della Pro Loco Gianni Pascarella. È stato anche uno scambio tra Nord e Sud: ho portato i rubatà, le quaquare di Genola, le paste di meliga, i pnon di Levaldigi e le marmellate della Valle Po, e sono tornata a casa con l’olio di Cervino.</p><div class="ft"><img src="img/cervino-tavola.jpg" width="1400" height="629" loading="lazy" alt="Tiziana Martino tra i relatori al tavolo del convegno di Cervino, con le bottiglie d’olio e i prodotti del Cuneese" style="flex:2.226 1 0"><img src="img/cervino-nastro.jpg" width="1080" height="791" loading="lazy" alt="Il taglio del nastro alla Sagra dell’Olio d’Oliva di Cervino, tra due piante di ulivo" style="flex:1.365 1 0"></div><details class="rac"><summary>Leggi il racconto</summary><div>
+<li><b>21 novembre 2026</b><h3><a href="notizie/fiera-napoleonica-narzole.html">Fiera Napoleonica</a><small>Narzole, 215ª edizione</small></h3><p>Mi hanno invitata il sindaco Livio Taricco, il vicesindaco Flavio Curti e l’amministrazione comunale, e c’ero per l’Associazione Nazionale Denominazioni Comunali. In teatro la conferenza dell’ammiraglio Luca Meineri, poi la consegna del Napoleone d’oro ad Alberto Cirio, presidente della Regione Piemonte. Con la Società Filarmonica Narzolese e il Gruppo Storico del Terzo Stato.</p><div class="ft"><img src="img/narzole-selfie.jpg" width="850" height="786" loading="lazy" alt="Tiziana Martino scatta un selfie con Alberto Cirio, presidente della Regione Piemonte, davanti alla banda" style="flex:1.081 1 0"><img src="img/narzole-premio.jpg" width="850" height="786" loading="lazy" alt="Alberto Cirio mostra una moneta accanto a un uomo con la fascia tricolore" style="flex:1.081 1 0"></div><div class="ft"><img src="img/narzole-sala.jpg" width="850" height="398" loading="lazy" alt="Foto di gruppo in sala con i sindaci in fascia tricolore, la banda e i figuranti in divisa storica" style="flex:2.136 1 0"></div><div class="cd" data-p="fiera-napoleonica-narzole" data-t="Fiera Napoleonica di Narzole"></div></li>
+<li><b>7 novembre 2026</b><h3><a href="notizie/olio-cervino.html">Le De.Co. per la tutela della filiera dell’olio</a><small>XXVIII Sagra dell’Olio d’Oliva, Aula consiliare di Cervino (Caserta)</small></h3><p>Dal Cuneese alla Valle di Suessola, per parlare di De.Co. e di oleoturismo alla tavola rotonda guidata dal giornalista Domenico Letizia. Mi hanno invitata il sindaco Giuseppe Vinciguerra e il presidente della Pro Loco Gianni Pascarella. È stato anche uno scambio tra Nord e Sud: ho portato i rubatà, le quaquare di Genola, le paste di meliga, i pnon di Levaldigi e le marmellate della Valle Po, e sono tornata a casa con l’olio di Cervino.</p><div class="ft"><img src="img/cervino-tavola.jpg" width="1400" height="629" loading="lazy" alt="Tiziana Martino tra i relatori al tavolo del convegno di Cervino, con le bottiglie d’olio e i prodotti del Cuneese" style="flex:2.226 1 0"><img src="img/cervino-nastro.jpg" width="1080" height="791" loading="lazy" alt="Il taglio del nastro alla Sagra dell’Olio d’Oliva di Cervino, tra due piante di ulivo" style="flex:1.365 1 0"></div><details class="rac"><summary>Leggi il racconto</summary><div>
 <h4>Al tavolo</h4>
 <p>Con me c’erano il sindaco Giuseppe Vinciguerra, Giuseppe Piscitelli della Casa della Vigna, Gianni Pascarella della Pro Loco, Simona Fracasso, vicesindaca di Tora e Piccilli e presidente di Federitaly Campania, Luigi Serrao del Rotary Club Maddaloni Valle di Suessola, l’agronomo Mario Sanza e Veronica Barbati del Consorzio di Tutela Olio Campania IGP. In sala anche Pietro Bernardo di ENPI Campania e i produttori.</p>
 <p>Ho raccontato che cos’è una De.Co., come si istituisce e che cosa porta ai Comuni e ai produttori. “L’olio della Valle di Suessola non è solo un prodotto: è lavoro, paesaggio, memoria delle famiglie e orgoglio di una comunità.” La Campania, tra l’altro, ha una legge regionale sulle De.Co. In Piemonte ancora non c’è.</p>
@@ -267,13 +139,13 @@ nav:focus{outline:0}
 <img src="img/cervino-prodotti.jpg" width="495" height="879" loading="lazy" alt="I pnon di Levaldigi, le composte di Crespo, le paste di meliga di Quaglia e il libro sulle De.Co.">
 <h4>Gli ulivi secolari</h4>
 <p>Il Rotary ha proposto di censire gli ulivi secolari della zona e di segnalarli con una targa. Mi è piaciuta molto: anche un albero può raccontare un paese.</p>
-</div></details></li>
-<li><b>1° novembre 2026</b><h3>Peccati di Gola<small>Piazza Cesare Battisti, Mondovì</small></h3><p>“Le De.Co., storie da gustare”: con Monica Baudino, che moderava l’incontro, abbiamo parlato di De.Co. e ho presentato alcune produttrici. Manuela Pala, della panetteria Silvestro, con i rubatà. Giovanna Chionetti con le paste di meliga di Quaglia, Il Forno di Corsagliola. Chiara Cerutti con le composte di Crespo Danilo Piccoli Frutti, dalla Valle Po. Tra i protagonisti della giornata anche il tartufo nero De.Co. di Scagnello, con il sindaco Daniele Garelli, l’assessore Cristina Borgna e i volontari della Pro Loco, che hanno servito centinaia di porzioni di uovo al tegamino con il tartufo.</p><div class="ft"><img src="img/peccati-rubata.jpg" width="900" height="1048" loading="lazy" alt="Tiziana Martino accanto a una cesta di rubatà della panetteria Silvestro, a Peccati di Gola" style="flex:0.859 1 0"><img src="img/peccati-palco.jpg" width="1100" height="710" loading="lazy" alt="Tiziana Martino sul palco di Peccati di Gola con le produttrici e gli altri ospiti" style="flex:1.549 1 0"><img src="img/peccati-prodotti.jpg" width="900" height="876" loading="lazy" alt="I rubatà, le composte di Crespo, le paste di meliga di Quaglia e il libro De.Co.: il racconto di un territorio" style="flex:1.027 1 0"></div><details class="rac"><summary>Leggi il racconto</summary><div>
+</div></details><div class="cd" data-p="olio-cervino" data-t="Le De.Co. per la tutela della filiera dell’olio"></div></li>
+<li><b>1° novembre 2026</b><h3><a href="notizie/peccati-di-gola-mondovi.html">Peccati di Gola</a><small>Piazza Cesare Battisti, Mondovì</small></h3><p>“Le De.Co., storie da gustare”: con Monica Baudino, che moderava l’incontro, abbiamo parlato di De.Co. e ho presentato alcune produttrici. Manuela Pala, della panetteria Silvestro, con i rubatà. Giovanna Chionetti con le paste di meliga di Quaglia, Il Forno di Corsagliola. Chiara Cerutti con le composte di Crespo Danilo Piccoli Frutti, dalla Valle Po. Tra i protagonisti della giornata anche il tartufo nero De.Co. di Scagnello, con il sindaco Daniele Garelli, l’assessore Cristina Borgna e i volontari della Pro Loco, che hanno servito centinaia di porzioni di uovo al tegamino con il tartufo.</p><div class="ft"><img src="img/peccati-rubata.jpg" width="900" height="1048" loading="lazy" alt="Tiziana Martino accanto a una cesta di rubatà della panetteria Silvestro, a Peccati di Gola" style="flex:0.859 1 0"><img src="img/peccati-palco.jpg" width="1100" height="710" loading="lazy" alt="Tiziana Martino sul palco di Peccati di Gola con le produttrici e gli altri ospiti" style="flex:1.549 1 0"><img src="img/peccati-prodotti.jpg" width="900" height="876" loading="lazy" alt="I rubatà, le composte di Crespo, le paste di meliga di Quaglia e il libro De.Co.: il racconto di un territorio" style="flex:1.027 1 0"></div><details class="rac"><summary>Leggi il racconto</summary><div>
 <h4>Il rubatà, nel gesto del fornaio</h4>
 <p>L’impasto è simile a quello del pane. Si taglia a striscioline e si arrotola sul tavolo con il palmo delle mani. In un documento del 1793 sulle tasse del pane, nell’archivio storico di Mondovì, c’è già il “rubattato”. Non vuol dire che sia nato quell’anno: vuol dire che allora si vendeva già con il suo nome.</p>
 <h4>Le paste di meliga</h4>
-<p>La tradizione comincia nei campi, passa dal mulino e arriva alle mani di chi le prepara. Nel Monregalese il biscotto ha aiutato anche a riportare nei campi un mais antico, l’ottofile.</p></div></details></li>
-<li><b>27 settembre 2026</b><h3>De.Co. Village<small>Parco Galvagno, Marene</small></h3><p>L’ho progettato io, e lo abbiamo realizzato insieme: la Provincia di Cuneo, il Comune di Marene, l’Associazione Nazionale Denominazioni Comunali e De.Co. Marene. È stata la prima festa provinciale delle De.Co.: ventiquattro Comuni, dal Marenotto ai sugeli di Briga Alta, con i produttori a raccontarsi sul palco e tra gli stand. Sul palco, in diretta su TRS Radio, ero con Simona Solavaggione, che ha condotto la giornata insieme a me.</p><div class="ft"><img src="img/marene-gruppo.jpg" width="1400" height="578" loading="lazy" alt="Sindaci, amministratori e Tiziana Martino dietro il tavolo dei relatori nel Parco Galvagno di Marene" style="flex:2.422 1 0"><img src="img/marene-palco.jpg" width="1000" height="600" loading="lazy" alt="Tiziana Martino al microfono durante la consegna di un attestato a Marene" style="flex:1.667 1 0"></div><img class="rit" src="img/marene-formaggi.jpg" width="443" height="460" loading="lazy" alt="Un cestino di formaggi con i cartellini Tre latti, Tuma d’na volta e Robellina, su un banco del De.Co. Village" style="grid-column:1/-1"><details class="rac"><summary>Leggi il racconto</summary><div>
+<p>La tradizione comincia nei campi, passa dal mulino e arriva alle mani di chi le prepara. Nel Monregalese il biscotto ha aiutato anche a riportare nei campi un mais antico, l’ottofile.</p></div></details><div class="cd" data-p="peccati-di-gola-mondovi" data-t="Peccati di Gola, a Mondovì"></div></li>
+<li><b>27 settembre 2026</b><h3><a href="notizie/deco-village-marene.html">De.Co. Village</a><small>Parco Galvagno, Marene</small></h3><p>L’ho progettato io, e lo abbiamo realizzato insieme: la Provincia di Cuneo, il Comune di Marene, l’Associazione Nazionale Denominazioni Comunali e De.Co. Marene. È stata la prima festa provinciale delle De.Co.: ventiquattro Comuni, dal Marenotto ai sugeli di Briga Alta, con i produttori a raccontarsi sul palco e tra gli stand. Sul palco, in diretta su TRS Radio, ero con Simona Solavaggione, che ha condotto la giornata insieme a me.</p><div class="ft"><img src="img/marene-gruppo.jpg" width="1400" height="578" loading="lazy" alt="Sindaci, amministratori e Tiziana Martino dietro il tavolo dei relatori nel Parco Galvagno di Marene" style="flex:2.422 1 0"><img src="img/marene-palco.jpg" width="1000" height="600" loading="lazy" alt="Tiziana Martino al microfono durante la consegna di un attestato a Marene" style="flex:1.667 1 0"></div><img class="rit" src="img/marene-formaggi.jpg" width="443" height="460" loading="lazy" alt="Un cestino di formaggi con i cartellini Tre latti, Tuma d’na volta e Robellina, su un banco del De.Co. Village" style="grid-column:1/-1"><details class="rac"><summary>Leggi il racconto</summary><div>
 <p>Il filo della giornata era “Le nostre radici, il nostro futuro”. Una De.Co. non è soltanto un prodotto: dietro ci sono persone, famiglie, lavoro, ricette e memoria.</p>
 <h4>Chi c’era</h4>
 <p>Marene con Marenotto, miele, caffè e battuta al coltello. Niella Tanaro con la nigella. Savigliano con i pnon di Levaldigi, il Pan d’l’Alvà e Madama la Piemonteisa. Carmagnola con la canapa. Briga Alta con i sugeli. Castellino Tanaro con La Lela. Narzole con la cognà. Rifreddo con la compostrega. Monterosso Grana con il tourto mato. Vottignasco con l’amaro, il salame d’oca e la Salsiccia Nobile. Cavallerleone con il quajot. Rocca de’ Baldi con il Pòis di Crava. Nucetto con il cece. Racconigi con il Real Cappone. Revello con i succhi di mirtillo. Saliceto con la giuncata di pecora. Cherasco con la robiola. Sanfront con la Robellina, la tuma tre latti e la Tuma d’na volta. Castelletto Stura con la birra. Mondovì, Briaglia, Ceva e Scagnello con il tartufo. E Fossano con gli Sbandieratori Principi d’Acaja e la Filarmonica Arrigo Boito.</p>
@@ -284,32 +156,32 @@ nav:focus{outline:0}
 <p>L’associazione ha consegnato al presidente della Provincia Luca Robaldo un attestato con la frase “Per credere nel valore del territorio costruendone il futuro”. I riconoscimenti di “Custode del Territorio” sono andati a Robaldo, al Comune di Marene, a Donato Fabio e ai protagonisti degli stand. E proprio quel giorno Marene è diventato il primo Comune socio dell’associazione.</p>
 <h4>Le istituzioni</h4>
 <p>Hanno partecipato, tra gli altri, l’onorevole Monica Ciaburro, la consigliera regionale Federica Barbero, il consigliere provinciale Rocco Pulitanò e il direttore di ANCI Piemonte Marco Orlando, con tanti sindaci. C’erano anche Chiara Voghera per ATL e Confesercenti, Elisa Reviglio per Confartigianato, Corrado Bertello per CIA e Matteo Bono per Coldiretti. TRS ha portato le “Voci dal Territorio” in diretta tra gli stand.</p>
-<p>“Abbiamo voluto raccontare qualcosa che va oltre il prodotto. Abbiamo raccontato le persone che lo custodiscono, le comunità che lo tramandano e i territori che lo rendono unico.”</p></div></details></li>
-<li><b>11 luglio 2026</b><h3>Omaggio a Gino Veronelli<small>Cantina Terre del Barolo, Castiglione Falletto</small></h3><p>“L’uomo è nato per festeggiare la vita”: un incontro nel centenario della nascita di chi ha voluto le De.Co. È un’idea a cui tenevo molto, e ho avuto la gioia di curarla e di accompagnare il pubblico durante l’incontro. La figlia Lucia Veronelli e Gian Arturo Rota hanno dialogato con il giornalista Sergio Miravalle, davanti a una sala piena. Con la collaborazione dell’Associazione Nazionale Denominazioni Comunali e il patrocinio della Provincia di Cuneo.</p><div class="ft"><img src="img/veronelli-gruppo.jpg" width="1119" height="702" loading="lazy" alt="Relatori e ospiti dell’Omaggio a Gino Veronelli alla Cantina Terre del Barolo, con Tiziana Martino in piedi a destra" style="flex:1.594 1 0"><img src="img/veronelli-tiziana.jpg" width="499" height="500" loading="lazy" alt="Tiziana Martino al microfono accanto a un relatore" style="flex:0.998 1 0"></div><small style="grid-column:1/-1">Foto di Edo Prando</small><div class="ft"><img src="img/veronelli-sala.jpg" width="1273" height="786" loading="lazy" alt="La sala piena, vista dal fondo, con una foto proiettata sullo schermo" style="flex:1.620 1 0"></div><details class="rac"><summary>Leggi il racconto</summary><div>
+<p>“Abbiamo voluto raccontare qualcosa che va oltre il prodotto. Abbiamo raccontato le persone che lo custodiscono, le comunità che lo tramandano e i territori che lo rendono unico.”</p></div></details><div class="cd" data-p="deco-village-marene" data-t="De.Co. Village, a Marene"></div></li>
+<li><b>11 luglio 2026</b><h3><a href="notizie/omaggio-veronelli.html">Omaggio a Gino Veronelli</a><small>Cantina Terre del Barolo, Castiglione Falletto</small></h3><p>“L’uomo è nato per festeggiare la vita”: un incontro nel centenario della nascita di chi ha voluto le De.Co. È un’idea a cui tenevo molto, e ho avuto la gioia di curarla e di accompagnare il pubblico durante l’incontro. La figlia Lucia Veronelli e Gian Arturo Rota hanno dialogato con il giornalista Sergio Miravalle, davanti a una sala piena. Con la collaborazione dell’Associazione Nazionale Denominazioni Comunali e il patrocinio della Provincia di Cuneo.</p><div class="ft"><img src="img/veronelli-gruppo.jpg" width="1119" height="702" loading="lazy" alt="Relatori e ospiti dell’Omaggio a Gino Veronelli alla Cantina Terre del Barolo, con Tiziana Martino in piedi a destra" style="flex:1.594 1 0"><img src="img/veronelli-tiziana.jpg" width="499" height="500" loading="lazy" alt="Tiziana Martino al microfono accanto a un relatore" style="flex:0.998 1 0"></div><small style="grid-column:1/-1">Foto di Edo Prando</small><div class="ft"><img src="img/veronelli-sala.jpg" width="1273" height="786" loading="lazy" alt="La sala piena, vista dal fondo, con una foto proiettata sullo schermo" style="flex:1.620 1 0"></div><details class="rac"><summary>Leggi il racconto</summary><div>
 <p>Sala sold out, e alla fine un lungo applauso. Ho ideato, organizzato e condotto questa serata perché Veronelli, a cent’anni dalla nascita, ha ancora molto da dirci: ha rivoluzionato il modo di raccontare il territorio e ha dato voce ai piccoli produttori.</p>
 <h4>Le voci</h4>
 <p>I saluti li hanno portati Rosa Oberto, vicepresidente della Cantina Terre del Barolo, ed Elisa Spada, direttrice del Consorzio di Tutela Barolo Barbaresco Alba Langhe e Dogliani. Lucia Veronelli, Gian Arturo Rota e Sergio Miravalle ci hanno accompagnati tra aneddoti e testimonianze. Poi i ricordi personali di Beppe Orsini, Edmondo Bonelli, Massimo Martinelli, Armando Gambera e Roberto De Donno. Con Luca Robaldo, presidente della Provincia, abbiamo parlato del valore delle De.Co.</p>
 <h4>I Comuni in sala</h4>
 <p>Mondovì con il sindaco Luca Robaldo, Fossano con la vicesindaca Donatella Rattalino, Savigliano con il sindaco Antonello Portera, Racconigi con l’assessora Annalisa Allasia, Cavallerleone con il sindaco Marcellino Peretti, Perlo con il sindaco Lorenzo Benzo, Alba con l’assessore Roberto Cavallo, Cuneo con il dirigente Pierangelo Mariani e Torre Mondovì con il consigliere Elia Farinelli. Tra i produttori, Enrico Nicolino per il cece di Nucetto e Giada Martino del Pastificio Martino di Rifreddo.</p>
 <p>Abbiamo chiuso con un brindisi e i prodotti del territorio. Grazie a Stefano Pesci, direttore della cantina, ai soci e a tutto il personale.</p>
-</div></details></li>
-<li><b>23 e 24 maggio 2026</b><h3>Buona la Prima<small>Convento dei Neveri, Bariano (Bergamo)</small></h3><div><p>Il primo incontro nazionale dell’<a href="https://www.andeco.it/" target="_blank" rel="noopener">Associazione Nazionale Denominazioni Comunali</a>, di cui sono socia fondatrice, nella casa dell’esposizione dedicata a Gino Veronelli.</p><img class="rit" src="img/bariano.jpg" width="847" height="1200" loading="lazy" alt="Tiziana Martino brinda davanti a un ritratto di Gino Veronelli a Bariano"><img class="lar" src="img/bariano-gruppo.jpg" width="1048" height="513" loading="lazy" alt="Otto partecipanti all’incontro di Bariano, con Tiziana Martino, davanti alle teche dell’esposizione su Veronelli"></div><details class="rac"><summary>Leggi il racconto</summary><div>
+</div></details><div class="cd" data-p="omaggio-veronelli" data-t="Omaggio a Gino Veronelli"></div></li>
+<li><b>23 e 24 maggio 2026</b><h3><a href="notizie/buona-la-prima-bariano.html">Buona la Prima</a><small>Convento dei Neveri, Bariano (Bergamo)</small></h3><div><p>Il primo incontro nazionale dell’<a href="https://www.andeco.it/" target="_blank" rel="noopener">Associazione Nazionale Denominazioni Comunali</a>, di cui sono socia fondatrice, nella casa dell’esposizione dedicata a Gino Veronelli.</p><img class="rit" src="img/bariano.jpg" width="847" height="1200" loading="lazy" alt="Tiziana Martino brinda davanti a un ritratto di Gino Veronelli a Bariano"><img class="lar" src="img/bariano-gruppo.jpg" width="1048" height="513" loading="lazy" alt="Otto partecipanti all’incontro di Bariano, con Tiziana Martino, davanti alle teche dell’esposizione su Veronelli"></div><details class="rac"><summary>Leggi il racconto</summary><div>
 <p>Le adesioni arrivavano da mezza Italia: Puglia, Calabria, Lazio, Emilia, Veneto, Lombardia. Io venivo dalla provincia di Cuneo.</p>
-<p>In programma, la domenica, la visita a “Il Veronelli” con Gian Arturo Rota, tra l’archivio, le battaglie civili e quel “camminare la terra” da cui sono nate le De.Co. Poi il lavoro insieme sulla visione dell’associazione e sul primo anno di attività, e il pranzo al Convento dei Neveri, con i sapori dei nostri territori.</p></div></details></li>
-<li><b>16 ottobre 2025</b><h3>Il libro in dono alla ministra<small>Sala Falco della Provincia, Cuneo</small></h3><p>Il presidente della Provincia Luca Robaldo ha donato “De.Co.: il racconto di un territorio” alla ministra Maria Elisabetta Alberti Casellati. Un onore per me, e per tutti i Comuni che in quelle pagine si raccontano.</p><div class="ft"><img src="img/ministra.jpg" width="1090" height="816" loading="lazy" alt="Luca Robaldo al microfono accanto alla ministra Casellati, che guarda il libro" style="flex:1.336 1 0;max-width:720px"></div></li>
-<li><b>30 maggio 2025</b><h3>Il libro arriva in Provincia<small>Centro Incontri della Provincia, Cuneo</small></h3><p>Dopo il Salone del Libro di Torino, la presentazione ufficiale di “De.Co.: il racconto di un territorio”. C’erano tutti i 43 Comuni De.Co., con i prodotti, i produttori e gli amministratori: una vera festa. Ha aperto l’incontro il presidente della Provincia Luca Robaldo, è intervenuto Marco Gallo per la Regione e Alberto Cirio, presidente della Regione Piemonte, ha mandato un videomessaggio.<br><br>Grazie alla Provincia di Cuneo e al presidente Luca Robaldo: hanno creduto in questo progetto e hanno finanziato la pubblicazione del libro.</p><div class="ft"><img src="img/provincia-tiziana.jpg" width="677" height="852" loading="lazy" alt="Tiziana Martino parla al microfono con il libro in mano" style="flex:0.795 1 0"><img src="img/provincia-tavolo.jpg" width="679" height="852" loading="lazy" alt="Il tavolo dei relatori sotto lo schermo con il titolo del libro" style="flex:0.797 1 0"><img src="img/provincia-sala.jpg" width="679" height="852" loading="lazy" alt="Il pubblico in sala durante la presentazione" style="flex:0.797 1 0"></div><small style="grid-column:1/-1">Foto della Provincia di Cuneo</small><details class="rac"><summary>Leggi il racconto</summary><div>
+<p>In programma, la domenica, la visita a “Il Veronelli” con Gian Arturo Rota, tra l’archivio, le battaglie civili e quel “camminare la terra” da cui sono nate le De.Co. Poi il lavoro insieme sulla visione dell’associazione e sul primo anno di attività, e il pranzo al Convento dei Neveri, con i sapori dei nostri territori.</p></div></details><div class="cd" data-p="buona-la-prima-bariano" data-t="Buona la Prima, a Bariano"></div></li>
+<li><b>16 ottobre 2025</b><h3><a href="notizie/libro-ministra.html">Il libro in dono alla ministra</a><small>Sala Falco della Provincia, Cuneo</small></h3><p>Il presidente della Provincia Luca Robaldo ha donato “De.Co.: il racconto di un territorio” alla ministra Maria Elisabetta Alberti Casellati. Un onore per me, e per tutti i Comuni che in quelle pagine si raccontano.</p><div class="ft"><img src="img/ministra.jpg" width="1090" height="816" loading="lazy" alt="Luca Robaldo al microfono accanto alla ministra Casellati, che guarda il libro" style="flex:1.336 1 0;max-width:720px"></div><div class="cd" data-p="libro-ministra" data-t="Il libro in dono alla ministra"></div></li>
+<li><b>30 maggio 2025</b><h3><a href="notizie/libro-provincia.html">Il libro arriva in Provincia</a><small>Centro Incontri della Provincia, Cuneo</small></h3><p>Dopo il Salone del Libro di Torino, la presentazione ufficiale di “De.Co.: il racconto di un territorio”. C’erano tutti i 43 Comuni De.Co., con i prodotti, i produttori e gli amministratori: una vera festa. Ha aperto l’incontro il presidente della Provincia Luca Robaldo, è intervenuto Marco Gallo per la Regione e Alberto Cirio, presidente della Regione Piemonte, ha mandato un videomessaggio.<br><br>Grazie alla Provincia di Cuneo e al presidente Luca Robaldo: hanno creduto in questo progetto e hanno finanziato la pubblicazione del libro.</p><div class="ft"><img src="img/provincia-tiziana.jpg" width="677" height="852" loading="lazy" alt="Tiziana Martino parla al microfono con il libro in mano" style="flex:0.795 1 0"><img src="img/provincia-tavolo.jpg" width="679" height="852" loading="lazy" alt="Il tavolo dei relatori sotto lo schermo con il titolo del libro" style="flex:0.797 1 0"><img src="img/provincia-sala.jpg" width="679" height="852" loading="lazy" alt="Il pubblico in sala durante la presentazione" style="flex:0.797 1 0"></div><small style="grid-column:1/-1">Foto della Provincia di Cuneo</small><details class="rac"><summary>Leggi il racconto</summary><div>
 <p>Dietro il libro ci sono quasi quattro anni di archivi, delibere, viaggi e incontri: 43 Comuni e 143 prodotti De.Co. È una guida per chi viaggia con curiosità, e uno strumento per gli amministratori che vogliono istituire una De.Co.</p>
 <h4>Cinque itinerari, cinque colori</h4>
 <p><b>Rosso:</b> da Cuneo verso le valli. <b>Verde:</b> alla corte del Re di Pietra, ai piedi del Monviso. <b>Azzurro:</b> tra i tesori dei Savoia. <b>Rosa:</b> la via del mare, verso la Liguria. <b>Giallo:</b> le colline e i borghi del Monregalese. In fondo c’è la Micca della Granda, che non è una De.Co. ma è il pane che unisce i cuneesi.</p>
-<p>In scaletta, a fare le domande, Cristina Borgogno, con la musica della Filarmonica Arrigo Boito di Fossano.</p></div></details></li>
-<li><b>29 e 30 giugno 2024</b><h3>Fiera del Grano Rosso<small>Parco Crova, Salmour, terza edizione</small></h3><div><p>Due giorni tra alberi secolari, trebbiatura antica e abiti da sposa delle nonne. Ho moderato con Paola Gula il talk con i sindaci e presentato la sfilata. Organizzata dal Comune di Salmour con la Pro Loco.</p><img class="lar" src="img/salmour-2024-sfilata.jpg" width="1100" height="898" loading="lazy" alt="Tiziana Martino in abito azzurro presenta la sfilata davanti allo striscione della Fiera del Grano Rosso"></div><details class="rac"><summary>Leggi il racconto</summary><div>
+<p>In scaletta, a fare le domande, Cristina Borgogno, con la musica della Filarmonica Arrigo Boito di Fossano.</p></div></details><div class="cd" data-p="libro-provincia" data-t="Il libro arriva in Provincia"></div></li>
+<li><b>29 e 30 giugno 2024</b><h3><a href="notizie/grano-rosso-salmour-2024.html">Fiera del Grano Rosso</a><small>Parco Crova, Salmour, terza edizione</small></h3><div><p>Due giorni tra alberi secolari, trebbiatura antica e abiti da sposa delle nonne. Ho moderato con Paola Gula il talk con i sindaci e presentato la sfilata. Organizzata dal Comune di Salmour con la Pro Loco.</p><img class="lar" src="img/salmour-2024-sfilata.jpg" width="1100" height="898" loading="lazy" alt="Tiziana Martino in abito azzurro presenta la sfilata davanti allo striscione della Fiera del Grano Rosso"></div><details class="rac"><summary>Leggi il racconto</summary><div>
 <p>Il Gentil Rosso è una varietà antica di grano tenero, tra le più coltivate in Italia fino agli anni Trenta: spiga alta, che maturando diventa rossiccia.</p>
 <h4>Due giorni al parco</h4>
-<p>Nei dodicimila metri quadrati del Parco Crova il programma metteva insieme i trattori antichi, gli antichi mestieri, la trebbiatura d’epoca, i prodotti De.Co. della provincia e i giochi di una volta. La tavola rotonda si intitolava “Tesori unici da scoprire, un viaggio tra tradizione, gusto e sentimento”. Subito dopo la parola ai produttori, dal formaggio di capra allo zafferano, dall’orto ai maiali neri. La domenica sera la sfilata, “Viaggio tra moda, danza e grano”.</p></div></details></li>
-<li><b>1 e 2 luglio 2023</b><h3>Fiera del Grano Rosso<small>Salmour, seconda edizione</small></h3><div><p>L’anno del primo convegno sulle De.Co. della provincia di Cuneo, con i sindaci dei Comuni che le hanno istituite.</p><img class="lar" src="img/salmour-2023.jpg" width="817" height="611" loading="lazy" alt="Tiziana Martino con un mazzo di rose tra i sindaci in fascia tricolore, a Salmour"></div><div class="ft"><img src="img/salmour-2023-convegno.jpg" width="1100" height="528" loading="lazy" alt="La sala del primo convegno sulle De.Co. della provincia, con i sindaci in fascia tricolore" style="flex:2.083 1 0"><img src="img/salmour-2023-sfilata.jpg" width="1100" height="781" loading="lazy" alt="Tiziana Martino al microfono sul palco della fiera, di sera" style="flex:1.408 1 0"></div><details class="rac"><summary>Leggi il racconto</summary><div>
+<p>Nei dodicimila metri quadrati del Parco Crova il programma metteva insieme i trattori antichi, gli antichi mestieri, la trebbiatura d’epoca, i prodotti De.Co. della provincia e i giochi di una volta. La tavola rotonda si intitolava “Tesori unici da scoprire, un viaggio tra tradizione, gusto e sentimento”. Subito dopo la parola ai produttori, dal formaggio di capra allo zafferano, dall’orto ai maiali neri. La domenica sera la sfilata, “Viaggio tra moda, danza e grano”.</p></div></details><div class="cd" data-p="grano-rosso-salmour-2024" data-t="Fiera del Grano Rosso 2024, a Salmour"></div></li>
+<li><b>1 e 2 luglio 2023</b><h3><a href="notizie/grano-rosso-salmour-2023.html">Fiera del Grano Rosso</a><small>Salmour, seconda edizione</small></h3><div><p>L’anno del primo convegno sulle De.Co. della provincia di Cuneo, con i sindaci dei Comuni che le hanno istituite.</p><img class="lar" src="img/salmour-2023.jpg" width="817" height="611" loading="lazy" alt="Tiziana Martino con un mazzo di rose tra i sindaci in fascia tricolore, a Salmour"></div><div class="ft"><img src="img/salmour-2023-convegno.jpg" width="1100" height="528" loading="lazy" alt="La sala del primo convegno sulle De.Co. della provincia, con i sindaci in fascia tricolore" style="flex:2.083 1 0"><img src="img/salmour-2023-sfilata.jpg" width="1100" height="781" loading="lazy" alt="Tiziana Martino al microfono sul palco della fiera, di sera" style="flex:1.408 1 0"></div><details class="rac"><summary>Leggi il racconto</summary><div>
 <p>Il grano rosso era sparito da più di cinquant’anni. A riportarlo nei campi di Salmour è stato un agricoltore del paese, Renato Galleano. Poi Elisa e Paolo, de Le Chicche di Paolino, ne hanno fatto quattro prodotti che il Comune ha riconosciuto De.Co.: la birra, il gelato al gusto di birra, la gelatina e la pasta.</p>
 <h4>Il convegno</h4>
-<p>“I Comuni De.Co. della provincia di Cuneo: nuove opportunità di sviluppo e promozione del territorio”. Alla Sala Vaira erano invitati il presidente della Provincia Luca Robaldo, i sindaci dei 33 Comuni che allora avevano una De.Co. e la giornalista Paola Gula.</p></div></details></li>
+<p>“I Comuni De.Co. della provincia di Cuneo: nuove opportunità di sviluppo e promozione del territorio”. Alla Sala Vaira erano invitati il presidente della Provincia Luca Robaldo, i sindaci dei 33 Comuni che allora avevano una De.Co. e la giornalista Paola Gula.</p></div></details><div class="cd" data-p="grano-rosso-salmour-2023" data-t="Fiera del Grano Rosso 2023, a Salmour"></div></li>
 </ul>
 <div class="tappe"><h3>Incontri e presentazioni</h3>
 <h4>2026</h4><ul>
@@ -443,21 +315,24 @@ const prossimi=E.filter(e=>e[6]>=oggi),passati=E.filter(e=>e[6]<oggi).sort((a,b)
 const foto=f=>f?`<figure><img src="img/${f[0]}" alt="${f[1]}" width="${f[2]}" height="${f[3]}" style="width:min(100%,${Math.round(560*f[2]/f[3])}px);aspect-ratio:${f[2]}/${f[3]}" loading="lazy"><figcaption>${f[1]}</figcaption></figure>`:"";
 L.innerHTML=[["Cuneese","Nel Cuneese"],["Piemonte","In Piemonte"],["Italia","In Italia"]].map(([z,n])=>{const q=prossimi.filter(e=>e[0]===z);return q.length?`<li class="zona" data-z="${z}"><h3>${n}</h3>${foto(F[z])}</li>`+[...new Set(q.map(e=>e[7]))].map(c=>`<li class="cat" data-z="${z}"><h3>${c}</h3></li>`+q.filter(e=>e[7]===c).map(riga).join("")).join(""):""}).join("");P.innerHTML=passati.map(riga).join("");
 document.querySelector(".vecchi").hidden=!passati.length;document.getElementById("vuoto").hidden=!!prossimi.length;
-// Notizie: la più recente in cima. [data, sezione, titolo, riassunto, link, foto]
+// Notizie: la più recente in cima. [data, sezione, titolo, riassunto, link, foto, pagina da condividere]
+// Le pagine in notizie/ si creano con: python3 strumenti/pagine.py (legge ogni <div class="cd"> di questo file)
 const N=[
-["2026-12-31","Pro Loco","Quarantotto calderoni, e nessuno paga","A Castiglione d’Asti la Fagiolata di San Defendente apre l’anno sabato 2 gennaio.","#proloco",""],
-["2026-12-31","Tradizioni","Anche un suono può essere De.Co.","Vottignasco ha riconosciuto i suoi zampognari. Domenica 3 gennaio suonano a Pianvignale.","#tradizioni",""],
-["2026-12-31","De.Co.","Il fagiolo che andava per mare","Il Pòis di Crava finiva nelle provviste delle navi. Lo hanno salvato gli orti di casa.","#pois","img/pois-crava.jpg"],
-["2026-12-31","Prossimi eventi","Pasta Day, il 24 febbraio tra Bra e Salmour","Al mattino il convegno al Centro Arpino, la sera i piatti degli studenti con il Grano Rosso.","#prossimi",""],
-["2026-12-31","De.Co.","Le fözze di Ormea, pane quotidiano di montagna","Farina, latte e una piastra rovente: il pane dei giorni senza forno.","#deco","img/fozze.jpg"]];
+["2026-12-31","Pro Loco","Quarantotto calderoni, e nessuno paga","A Castiglione d’Asti la Fagiolata di San Defendente apre l’anno sabato 2 gennaio.","notizie/fagiolata-castiglione.html","","fagiolata-castiglione"],
+["2026-12-31","Tradizioni","Anche un suono può essere De.Co.","Vottignasco ha riconosciuto i suoi zampognari. Domenica 3 gennaio suonano a Pianvignale.","notizie/zampognari-vottignasco.html","","zampognari-vottignasco"],
+["2026-12-31","De.Co.","Il fagiolo che andava per mare","Il Pòis di Crava finiva nelle provviste delle navi. Lo hanno salvato gli orti di casa.","notizie/pois-crava.html","img/pois-crava.jpg","pois-crava"],
+["2026-12-31","Prossimi eventi","Pasta Day, il 24 febbraio tra Bra e Salmour","Al mattino il convegno al Centro Arpino, la sera i piatti degli studenti con il Grano Rosso.","notizie/pasta-day.html","","pasta-day"],
+["2026-12-31","De.Co.","Le fözze di Ormea, pane quotidiano di montagna","Farina, latte e una piastra rovente: il pane dei giorni senza forno.","notizie/fozze-ormea.html","img/fozze.jpg","fozze-ormea"]];
 const dt=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString("it-IT",o),lun={day:"numeric",month:"long",year:"numeric"};
-document.getElementById("news").innerHTML=N.slice(0,4).map(n=>`<li><div class="q"><b>${n[1]}</b>${dt(n[0],lun)}</div><div><h3><a href="${n[4]}">${n[2]}</a></h3><p>${n[3]}</p></div>${n[5]?`<img src="${n[5]}" alt="" loading="lazy">`:""}</li>`).join("");
+const cond=n=>n[6]?`<div class="cd" data-p="${n[6]}" data-t="${n[2]}"></div>`:"";
+document.getElementById("news").innerHTML=N.slice(0,4).map(n=>`<li><div class="q"><b>${n[1]}</b>${dt(n[0],lun)}</div><div><h3><a href="${n[4]}">${n[2]}</a></h3><p>${n[3]}</p>${cond(n)}</div>${n[5]?`<img src="${n[5]}" alt="" loading="lazy">`:""}</li>`).join("");
 for(const a of document.querySelectorAll(".pross[data-fine]"))a.hidden=a.dataset.fine<oggi;
 document.getElementById("nopross").hidden=!!document.querySelector(".pross:not([hidden])");
 const B=[...document.querySelectorAll(".f button")];
 B.forEach(b=>b.addEventListener("click",()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));for(const l of [...L.children,...P.children])l.hidden=b.dataset.z&&l.dataset.z!==b.dataset.z;}));
 }
 </script>
+<script src="condividi.js"></script>
 <a class="su" href="#menu" hidden><span aria-hidden="true">↑</span>Menu</a>
 <script>(function(){var b=document.querySelector('.su'),n=document.getElementById('menu');if(!('IntersectionObserver' in window)){b.hidden=false;return}new IntersectionObserver(function(e){b.hidden=e[e.length-1].isIntersecting}).observe(n)})()</script>
 </body>
