@@ -73,7 +73,7 @@ nav a:hover{color:var(--vino);box-shadow:inset 0 -3px var(--giallo)}
 #lista b{font-weight:600;font-size:16px;line-height:1.5;color:var(--vino)}#lista p{margin:0}
 small{display:block;font-family:Figtree,sans-serif;line-height:1.5;margin-top:6px}
 #lista small,#weekend .firma{color:#4d3517}#lista li[hidden]{display:none}
-#lista li.cat{display:block;padding:34px 0 12px;border-top:0}#lista li.cat:first-child{padding-top:0}#lista li.cat h3{font-size:clamp(28px,3vw,36px);color:var(--vino);margin:0}#lista li.cat[hidden]{display:none}#lista .cat figure{margin:16px 0 0}#lista .cat img{display:block;width:100%;height:clamp(190px,28vw,330px);object-fit:cover;object-position:50% 78%}#lista .cat figcaption{font-size:14px;color:#4d3517;margin-top:6px}.dc{font-style:normal;font-weight:600;font-size:13px;background:var(--vino);color:#fff;padding:2px 8px;margin-left:10px;white-space:nowrap}
+#lista li.cat{display:block;padding:34px 0 12px;border-top:0}#lista li.zona{display:block;border-top:3px solid var(--vino);padding:16px 0 6px;margin-top:56px}#lista li.zona:first-child{margin-top:0}#lista li.zona[hidden]{display:none}#lista li.zona h3{font-size:clamp(36px,5vw,56px);color:var(--vino);margin:0}#lista li.cat h3{font-size:clamp(26px,2.6vw,32px);color:var(--vino);margin:0}#lista li.cat[hidden]{display:none}#lista figure{margin:16px 0 0}#lista figure img{display:block;width:100%;height:clamp(190px,28vw,330px);object-fit:cover;object-position:50% 78%}#lista .zona figure img{object-position:50% 22%}#lista figcaption{font-size:14px;color:#4d3517;margin-top:6px}.dc{font-style:normal;font-weight:600;font-size:13px;background:var(--vino);color:#fff;padding:2px 8px;margin-left:10px;white-space:nowrap}
 /* storie */
 .art{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:clamp(36px,7vw,110px);align-items:start}
 .art h2{margin-bottom:16px}.art .firma{margin-bottom:34px}.art .c>p:last-child{margin:0}
@@ -325,7 +325,6 @@ const E=[
 ["Cuneese", "Fino al 6 gennaio", "", "Garessio", "Presepi in vetrina", "Un giro tra le vetrine del paese.", "2027-01-06", "Presepi", 1],
 ["Cuneese", "Domenica 3", "14.30-17", "Piozzo", "Il presepe delle zucche", "I personaggi sono zucche essiccate.", "2027-01-06", "Presepi", 0],
 ["Cuneese", "Fino al 6 gennaio", "", "Mango", "Il presepe di luce", "Il paese illuminato dal presepe.", "2027-01-06", "Presepi", 0],
-["Piemonte", "Fino al 10 gennaio", "", "Crodo (VB)", "Presepi sull’acqua", "Settantuno presepi lungo un percorso all’aperto.", "2027-01-10", "Presepi", 0],
 ["Cuneese", "Sabato 2", "14.30", "Cuneo", "A piedi tra presepi e campanili", "Visita guidata da via Pascal 7, con merenda.", "2027-01-02", "Cultura, musei e mostre", 1],
 ["Cuneese", "Sabato 2", "16.30", "Ormea", "Il libro “Cartiera dentro”", "La presentazione.", "2027-01-02", "Cultura, musei e mostre", 1],
 ["Cuneese", "Sabato e domenica", "", "Ormea", "La Guerra di Spagna, i manifesti", "Palazzo delle Meridiane, ultimi due giorni.", "2027-01-03", "Cultura, musei e mostre", 1],
@@ -336,33 +335,34 @@ const E=[
 ["Cuneese", "Domenica 3", "", "Casteldelfino", "Masche, streghe e basure", "Incontro con il libro. Chiedi l’orario.", "2027-01-03", "Cultura, musei e mostre", 0],
 ["Cuneese", "Sabato e domenica", "10-18", "Bra", "Egitto, sulle tracce degli dèi", "Palazzo Mathis, con il Museo Egizio.", "2027-01-03", "Cultura, musei e mostre", 0],
 ["Cuneese", "Sabato e domenica", "", "Alba", "Barnaba da Modena", "Ultimi due giorni di mostra.", "2027-01-03", "Cultura, musei e mostre", 0],
-["Cuneese", "Sabato 2", "17", "Cuneo", "Armonie per il nuovo anno", "Museo Diocesano, ingresso libero.", "2027-01-02", "Musica, feste e montagna", 1],
-["Cuneese", "Sabato 2", "21", "Ormea", "Il concerto della banda", "Corpo Bandistico Alta Val Tanaro, alla Società Operaia.", "2027-01-02", "Musica, feste e montagna", 1],
-["Cuneese", "Sabato 2", "17.30", "Entracque", "The Wolf, di notte", "Visita guidata in notturna.", "2027-01-02", "Musica, feste e montagna", 1],
-["Cuneese", "Domenica 3", "", "Vernante", "Progetto Lindal, violino e fisarmonica", "Teatro Ex-Confraternita. Chiedi l’orario.", "2027-01-03", "Musica, feste e montagna", 1],
-["Cuneese", "Sabato 2", "14.30", "Ostana", "Chapalo Chapalo", "Musica e cattura di masca e mascone.", "2027-01-02", "Musica, feste e montagna", 0],
-["Cuneese", "Sabato 2", "dalle 17", "Limone Piemonte", "Fiaccolata dei bambini e luci", "Al Maneggio, ingresso libero.", "2027-01-02", "Musica, feste e montagna", 0],
-["Cuneese", "Sabato 2", "18", "Acceglio", "Passeggiata sotto le stelle", "Con il naso all’insù.", "2027-01-02", "Musica, feste e montagna", 0],
-["Cuneese", "Sabato 2", "18", "Chianale", "Passeggiata astronomica", "Dal vecchio mulino, prenotazione obbligatoria.", "2027-01-02", "Musica, feste e montagna", 0],
-["Cuneese", "Sabato e domenica", "sab dalle 14", "Alba", "Fiera del disco", "Palazzo Mostre e Congressi, fino a lunedì.", "2027-01-04", "Musica, feste e montagna", 0],
-["Cuneese", "Domenica 3", "14", "Pontebernardo", "Ciaspolata e assaggi", "Alla Festa del Tarluc.", "2027-01-03", "Musica, feste e montagna", 0],
-["Cuneese", "Domenica 3", "16-19", "Limone Piemonte", "Street Band Parade", "La Tequila Band per le vie del paese.", "2027-01-03", "Musica, feste e montagna", 0],
-["Cuneese", "Domenica 3", "in serata", "Trinità", "I trattori illuminati", "Frazione Savella, per il Centro Anti-Tumori di Cuneo.", "2027-01-03", "Musica, feste e montagna", 0],
-["Cuneese", "Domenica 3", "18", "San Giacomo di Roburent", "Torneo di puzzle a coppie", "Con la Pro Loco.", "2027-01-03", "Musica, feste e montagna", 0],
-["Piemonte", "Domenica 3", "18-19.30", "Pragelato (TO)", "Fiaccolata della Befana", "Poi cioccolata calda e vin brulé.", "2027-01-03", "Musica, feste e montagna", 0],
-["Cuneese", "Fino a domenica 3", "", "Acceglio", "Festival del Putagè", "Sabato alle 20 bollito misto, su prenotazione.", "2027-01-03", "A tavola e mercatini", 0],
-["Cuneese", "Sabato e domenica", "sab 14-21, dom 10-19", "Limone Piemonte", "Mercatino del legno e della pietra", "In via Roma.", "2027-01-03", "A tavola e mercatini", 0],
-["Piemonte", "Sabato 2", "12", "Castiglione d’Asti", "Fagiolata di San Defendente", "Quarantotto calderoni, distribuzione gratuita.", "2027-01-02", "A tavola e mercatini", 0],
-["Italia", "Domenica 3", "dalle 12", "Pettorano sul Gizio (AQ)", "La polenta dei carbonai", "In piazza con la Pro Loco.", "2027-01-03", "A tavola e mercatini", 0],
-["Italia", "Domenica 3", "9-13", "Sommacampagna (VR)", "Il broccoletto di Custoza", "Al Mercato della Terra.", "2027-01-03", "A tavola e mercatini", 0],
-["Italia", "Dal 4 al 17 gennaio", "", "Pontoglio (BS)", "Sagra del Casoncello De.Co.", "Nei ristoranti aderenti.", "2027-01-17", "A tavola e mercatini", 1]];
-const F={"Per bambini": ["peccati-prodotti.jpg", "I rubatà, a Peccati di Gola"], "Presepi": ["marene-formaggi.jpg", "I formaggi De.Co. di Sanfront"], "Cultura, musei e mostre": ["fozze.jpg", "Le fözze De.Co. di Ormea"], "Musica, feste e montagna": ["narzole-sala.jpg", "La banda a Narzole, paese della Cognà De.Co."], "A tavola e mercatini": ["pois-crava.jpg", "Il Pòis di Crava, De.Co. di Rocca de’ Baldi"]};
+["Cuneese", "Sabato 2", "17", "Cuneo", "Armonie per il nuovo anno", "Museo Diocesano, ingresso libero.", "2027-01-02", "Musica e montagna", 1],
+["Cuneese", "Sabato 2", "21", "Ormea", "Il concerto della banda", "Corpo Bandistico Alta Val Tanaro, alla Società Operaia.", "2027-01-02", "Musica e montagna", 1],
+["Cuneese", "Sabato 2", "17.30", "Entracque", "The Wolf, di notte", "Visita guidata in notturna.", "2027-01-02", "Musica e montagna", 1],
+["Cuneese", "Domenica 3", "", "Vernante", "Progetto Lindal, violino e fisarmonica", "Teatro Ex-Confraternita. Chiedi l’orario.", "2027-01-03", "Musica e montagna", 1],
+["Cuneese", "Sabato 2", "14.30", "Ostana", "Chapalo Chapalo", "Musica e cattura di masca e mascone.", "2027-01-02", "Musica e montagna", 0],
+["Cuneese", "Sabato 2", "dalle 17", "Limone Piemonte", "Fiaccolata dei bambini e luci", "Al Maneggio, ingresso libero.", "2027-01-02", "Musica e montagna", 0],
+["Cuneese", "Sabato 2", "18", "Acceglio", "Passeggiata sotto le stelle", "Con il naso all’insù.", "2027-01-02", "Musica e montagna", 0],
+["Cuneese", "Sabato 2", "18", "Chianale", "Passeggiata astronomica", "Dal vecchio mulino, prenotazione obbligatoria.", "2027-01-02", "Musica e montagna", 0],
+["Cuneese", "Domenica 3", "14", "Pontebernardo", "Ciaspolata e assaggi", "Alla Festa del Tarluc.", "2027-01-03", "Musica e montagna", 0],
+["Cuneese", "Fino a domenica 3", "", "Acceglio", "Festival del Putagè", "Sabato alle 20 bollito misto, su prenotazione.", "2027-01-03", "A tavola, feste e mercatini", 0],
+["Cuneese", "Sabato e domenica", "sab 14-21, dom 10-19", "Limone Piemonte", "Mercatino del legno e della pietra", "In via Roma.", "2027-01-03", "A tavola, feste e mercatini", 0],
+["Cuneese", "Sabato e domenica", "sab dalle 14", "Alba", "Fiera del disco", "Palazzo Mostre e Congressi, fino a lunedì.", "2027-01-04", "A tavola, feste e mercatini", 0],
+["Cuneese", "Domenica 3", "16-19", "Limone Piemonte", "Street Band Parade", "La Tequila Band per le vie del paese.", "2027-01-03", "A tavola, feste e mercatini", 0],
+["Cuneese", "Domenica 3", "in serata", "Trinità", "I trattori illuminati", "Frazione Savella, per il Centro Anti-Tumori di Cuneo.", "2027-01-03", "A tavola, feste e mercatini", 0],
+["Cuneese", "Domenica 3", "18", "San Giacomo di Roburent", "Torneo di puzzle a coppie", "Con la Pro Loco.", "2027-01-03", "A tavola, feste e mercatini", 0],
+["Piemonte", "Fino al 10 gennaio", "", "Crodo (VB)", "Presepi sull’acqua", "Settantuno presepi lungo un percorso all’aperto.", "2027-01-10", "Presepi", 0],
+["Piemonte", "Domenica 3", "18-19.30", "Pragelato (TO)", "Fiaccolata della Befana", "Poi cioccolata calda e vin brulé.", "2027-01-03", "A tavola, feste e mercatini", 0],
+["Piemonte", "Sabato 2", "12", "Castiglione d’Asti", "Fagiolata di San Defendente", "Quarantotto calderoni, distribuzione gratuita.", "2027-01-02", "A tavola, feste e mercatini", 0],
+["Italia", "Domenica 3", "dalle 12", "Pettorano sul Gizio (AQ)", "La polenta dei carbonai", "In piazza con la Pro Loco.", "2027-01-03", "A tavola, feste e mercatini", 0],
+["Italia", "Domenica 3", "9-13", "Sommacampagna (VR)", "Il broccoletto di Custoza", "Al Mercato della Terra.", "2027-01-03", "A tavola, feste e mercatini", 0],
+["Italia", "Dal 4 al 17 gennaio", "", "Pontoglio (BS)", "Sagra del Casoncello De.Co.", "Nei ristoranti aderenti.", "2027-01-17", "A tavola, feste e mercatini", 1]];
+const F={"Cuneese|Per bambini": ["peccati-prodotti.jpg", "I rubatà, a Peccati di Gola"], "Cuneese|Presepi": ["marene-formaggi.jpg", "I formaggi De.Co. di Sanfront"], "Cuneese|Cultura, musei e mostre": ["fozze.jpg", "Le fözze De.Co. di Ormea"], "Cuneese|Musica e montagna": ["narzole-sala.jpg", "La banda a Narzole, paese della Cognà De.Co."], "Cuneese|A tavola, feste e mercatini": ["pois-crava.jpg", "Il Pòis di Crava, De.Co. di Rocca de’ Baldi"], "Piemonte": ["tappa-salone.jpg", "Il mio libro sulle De.Co. al Salone del Libro di Torino"], "Italia": ["cervino-nastro.jpg", "A Cervino (CE), per l’olio nuovo"]};
 const L=document.getElementById("lista");
 const P=document.getElementById("passati"),oggi=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome"}).format(new Date());
 const riga=e=>`<li class="ap" data-z="${e[0]}" data-c="${e[7]}"><b>${e[1]}${e[2]?"<br>"+(/^[\d]/.test(e[2])?"ore ":"")+e[2]:""}</b><h3>${e[4]}<small>${e[3]}${e[8]?`<i class="dc">Comune De.Co.</i>`:""}</small></h3><p>${e[5]}</p></li>`;
 const prossimi=E.filter(e=>e[6]>=oggi),passati=E.filter(e=>e[6]<oggi).sort((a,b)=>b[6].localeCompare(a[6]));
-const cat=[...new Set(E.map(e=>e[7]))];
-L.innerHTML=cat.map(c=>{const r=prossimi.filter(e=>e[7]===c);return r.length?`<li class="cat" data-c="${c}"><h3>${c}</h3>${F[c]?`<figure><img src="img/${F[c][0]}" alt="${F[c][1]}" loading="lazy"><figcaption>${F[c][1]}</figcaption></figure>`:""}</li>`+r.map(riga).join(""):""}).join("");P.innerHTML=passati.map(riga).join("");
+const foto=f=>f?`<figure><img src="img/${f[0]}" alt="${f[1]}" loading="lazy"><figcaption>${f[1]}</figcaption></figure>`:"";
+L.innerHTML=[["Cuneese","Nel Cuneese"],["Piemonte","In Piemonte"],["Italia","In Italia"]].map(([z,n])=>{const q=prossimi.filter(e=>e[0]===z);return q.length?`<li class="zona" data-z="${z}"><h3>${n}</h3>${foto(F[z])}</li>`+[...new Set(q.map(e=>e[7]))].map(c=>`<li class="cat" data-z="${z}"><h3>${c}</h3>${foto(F[z+"|"+c])}</li>`+q.filter(e=>e[7]===c).map(riga).join("")).join(""):""}).join("");P.innerHTML=passati.map(riga).join("");
 document.querySelector(".vecchi").hidden=!passati.length;document.getElementById("vuoto").hidden=!!prossimi.length;
 // Notizie: la più recente in cima. [data, sezione, titolo, riassunto, link, foto]
 const N=[
@@ -377,7 +377,7 @@ let mese="",h="";
 for(const n of N){const m=dt(n[0],{month:"long",year:"numeric"});if(m!==mese){h+=(mese?"</ul>":"")+`<h3>${m[0].toUpperCase()+m.slice(1)}</h3><ul>`;mese=m}h+=`<li><span>${dt(n[0],lun)}</span><span>${n[1]}</span><a href="${n[4]}">${n[2]}</a></li>`}
 document.getElementById("arch").innerHTML=h+"</ul>";
 const B=[...document.querySelectorAll(".f button")];
-B.forEach(b=>b.addEventListener("click",()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));for(const l of [...L.querySelectorAll(".ap"),...P.children])l.hidden=b.dataset.z&&l.dataset.z!==b.dataset.z;for(const t of L.querySelectorAll(".cat"))t.hidden=![...L.querySelectorAll(".ap")].some(l=>!l.hidden&&l.dataset.c===t.dataset.c)}));
+B.forEach(b=>b.addEventListener("click",()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));for(const l of [...L.children,...P.children])l.hidden=b.dataset.z&&l.dataset.z!==b.dataset.z;}));
 }
 </script>
 </body>
