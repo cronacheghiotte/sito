@@ -137,7 +137,7 @@ with sync_playwright() as pw:
     g=b.new_page(viewport={'width':1200,'height':630})
     for p in P:cartolina(g,p)
     b.close()
-open(S+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc></url>\n' for u in [U]+[f"{U}notizie/{p['s']}.html" for p in P]+[f'{U}notizie/{x}' for x in sorted(os.listdir(S+'notizie')) if x.startswith('cosa-fare-weekend')])+'</urlset>\n')
+open(S+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc></url>\n' for u in [U]+[f"{U}notizie/{p['s']}.html" for p in P]+[f'{U}notizie/{x}' for x in sorted(os.listdir(S+'notizie')) if x.startswith(('cosa-fare-weekend','cinque-da-non-perdere'))])+'</urlset>\n')
 open(S+'robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {U}sitemap.xml\n')
 n4=nav.replace('../','/');open(S+'404.html','w').write((testa('Pagina non trovata','Questa pagina non c’è.','','','<meta name="robots" content="noindex">\n').replace('NAV',n4)+'<main><article class="pag"><h1>Questa pagina non c’è</h1><p>Forse il link è vecchio o è stato copiato a metà.</p><p><a href="/">Vai alla prima pagina</a></p></article></main>\n'+foot.replace('../','/')+'\n</body>\n</html>\n').replace('BASE','/'))
 for f,t,d in(('privacy','Privacy','Quali dati passano da Cronache ghiotte, perché e quali diritti hai.'),('cookie','Cookie','Cronache ghiotte non usa cookie: ecco che cosa vuol dire.')):
